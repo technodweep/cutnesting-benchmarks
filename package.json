@@ -5,8 +5,12 @@
   "type": "module",
   "description": "Public benchmark datasets and sample files for cutting and nesting workflows.",
   "scripts": {
-    "test": "node scripts/validate-repository.mjs",
-    "validate": "node scripts/validate-repository.mjs"
+    "generate:templates": "node scripts/generate-templates.mjs --write",
+    "generate:checksums": "node scripts/verify-checksums.mjs --write",
+    "verify:templates": "node scripts/generate-templates.mjs --check",
+    "verify:checksums": "node scripts/verify-checksums.mjs",
+    "validate": "node scripts/validate-repository.mjs",
+    "test": "npm run verify:templates && npm run validate && npm run verify:checksums"
   },
   "engines": {
     "node": ">=20"

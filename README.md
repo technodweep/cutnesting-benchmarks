@@ -17,7 +17,7 @@ an independently validated proof-bearing `optimal` status.
 - Read the [1D methodology](methodology/v1.md) before interpreting waste or
   efficiency figures.
 - Download [synthetic DXF and DSTV/NC1 samples](samples/README.md).
-- Use the [CutNesting-compatible CSV templates](templates/README.md).
+- Use the [CutNesting-compatible CSV and XLSX templates](templates/README.md).
 - Check the exact [DSTV/NC1 subset](docs/dstv-nc1-supported-subset.md) represented
   by the samples.
 - Read the [repository ownership contract](docs/repository-contract.md) before
@@ -51,7 +51,17 @@ npm test
 ```
 
 The check verifies every manifest reference, benchmark case identity, important
-input invariants, sample-file declaration, and CSV template header.
+input invariant, sample-file declaration, generated CSV/XLSX template, and
+published SHA-256 checksum.
+
+Template files are generated deterministically from
+`templates/definitions.json`. After changing those definitions, run:
+
+```bash
+npm run generate:templates
+npm run generate:checksums
+npm test
+```
 
 Running the actual solver benchmark is intentionally an engine responsibility.
 The CutNesting product repository contains its production Rust adapter and pins

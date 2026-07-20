@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "cutnesting.templates.v1",
+  "oneDimensional": [
+    {
+      "file": "1d-wood.csv",
+      "rows": [
+        ["type", "label", "length_mm", "quantity", "cost", "priority"],
+        ["stock", "2440 mm board", "2440", "10", "18", ""],
+        ["stock", "3050 mm board", "3050", "4", "24", ""],
+        ["cut", "Cabinet rail", "720", "8", "", "1"],
+        ["cut", "Cabinet stile", "680", "12", "", "2"],
+        ["cut", "Shelf support", "410", "10", "", "3"]
+      ]
+    },
+    {
+      "file": "1d-steel.csv",
+      "rows": [
+        ["type", "label", "length_mm", "quantity", "cost", "priority"],
+        ["stock", "6 m steel bar", "6000", "8", "72", ""],
+        ["stock", "12 m steel bar", "12000", "3", "138", ""],
+        ["cut", "Frame upright", "2350", "6", "", "1"],
+        ["cut", "Cross member", "1480", "8", "", "2"],
+        ["cut", "Brace", "865", "10", "", "3"]
+      ]
+    },
+    {
+      "file": "1d-pipe.csv",
+      "rows": [
+        ["type", "label", "length_mm", "quantity", "cost", "priority"],
+        ["stock", "6.5 m pipe", "6500", "12", "54", ""],
+        ["stock", "7.5 m pipe", "7500", "6", "63", ""],
+        ["cut", "Long spool", "2140", "8", "", "1"],
+        ["cut", "Branch spool", "1260", "10", "", "2"],
+        ["cut", "Connector", "540", "16", "", "3"]
+      ]
+    },
+    {
+      "file": "1d-aluminium.csv",
+      "rows": [
+        ["type", "label", "length_mm", "quantity", "cost", "priority"],
+        ["stock", "6 m aluminium profile", "6000", "10", "86", ""],
+        ["stock", "7 m aluminium profile", "7000", "4", "99", ""],
+        ["cut", "Door vertical", "2080", "8", "", "1"],
+        ["cut", "Door horizontal", "920", "12", "", "2"],
+        ["cut", "Glazing bead", "455", "20", "", "3"]
+      ]
+    }
+  ],
+  "twoDimensional": {
+    "csvFile": "2d-sheet-and-plate.csv",
+    "xlsxFile": "2d-sheet-and-plate.xlsx",
+    "csvRows": [
+      ["type", "name", "width", "height", "quantity", "unit", "material", "grade", "thickness", "cost", "is_remnant", "grain", "rotation", "priority"],
+      ["part", "Panel A", "600", "420", "6", "mm", "Mild steel", "S275", "10", "", "", "none", "right_angles", "1"],
+      ["part", "Gusset plate", "320", "260", "12", "mm", "Mild steel", "S275", "10", "", "", "none", "any", "2"],
+      ["stock", "3000 x 1500 plate", "3000", "1500", "2", "mm", "Mild steel", "S275", "10", "120", "false", "none", "", ""],
+      ["stock", "1200 x 800 remnant", "1200", "800", "1", "mm", "Mild steel", "S275", "10", "", "true", "none", "", ""]
+    ],
+    "partRows": [
+      ["name", "width", "height", "quantity", "unit", "material", "grade", "thickness", "grain", "rotation", "priority"],
+      ["Panel A", "600", "420", "6", "mm", "Mild steel", "S275", "10", "none", "right_angles", "1"],
+      ["Gusset plate", "320", "260", "12", "mm", "Mild steel", "S275", "10", "none", "any", "2"]
+    ],
+    "stockRows": [
+      ["name", "width", "height", "quantity", "unit", "material", "grade", "thickness", "cost", "is_remnant", "grain"],
+      ["3000 x 1500 plate", "3000", "1500", "2", "mm", "Mild steel", "S275", "10", "120", "false", "none"],
+      ["1200 x 800 remnant", "1200", "800", "1", "mm", "Mild steel", "S275", "10", "", "true", "none"]
+    ]
+  }
+}

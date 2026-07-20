@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "cutnesting.benchmark.case.1d.v1",
+  "id": "1d-aluminium-profile",
+  "title": "Aluminium extrusion batch",
+  "description": "A repeated aluminium profile order uses five 6.5 m extrusions with blade kerf and reusable-offcut handling.",
+  "difficulty": "medium",
+  "source": "synthetic",
+  "license": "CC-BY-4.0",
+  "provenance": "Created by Technodweep as a realistic generic aluminium extrusion scenario.",
+  "input": {
+    "material": "generic",
+    "unit": "mm",
+    "runtimeHost": "localhost",
+    "stock": [
+      {
+        "id": "profile-6500",
+        "label": "6.5 m aluminium profile",
+        "length": 6500,
+        "quantity": 5,
+        "cost": 48
+      }
+    ],
+    "cuts": [
+      { "id": "upright", "label": "Upright", "length": 1850, "quantity": 6 },
+      { "id": "rail", "label": "Rail", "length": 1250, "quantity": 8 },
+      { "id": "brace", "label": "Brace", "length": 620, "quantity": 10 }
+    ],
+    "options": {
+      "kerf": 4,
+      "trimStart": 5,
+      "trimEnd": 5,
+      "goal": "minimize_waste",
+      "allowMixedStockLengths": true,
+      "scrapStrategy": "minimize_tiny_scrap",
+      "reuseOffcuts": true,
+      "reusableOffcutThreshold": 500,
+      "solverMode": "fast",
+      "timeLimitMs": 3000
+    }
+  }
+}

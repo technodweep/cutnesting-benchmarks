@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use these datasets or samples, cite the suite version and Git commit."
+title: "CutNesting Benchmarks and Sample Files"
+type: dataset
+authors:
+  - name: Technodweep
+version: 1.0.0
+license: CC-BY-4.0
+keywords:
+  - cutting stock
+  - nesting
+  - material efficiency
+  - DXF
+  - DSTV NC1

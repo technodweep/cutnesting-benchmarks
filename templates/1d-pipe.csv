@@ -1,0 +1,6 @@
+type,label,length_mm,quantity,cost,priority
+stock,6.5 m pipe,6500,12,54,
+stock,7.5 m pipe,7500,6,63,
+cut,Long spool,2140,8,,1
+cut,Branch spool,1260,10,,2
+cut,Connector,540,16,,3

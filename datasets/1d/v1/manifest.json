@@ -1,0 +1,152 @@
+{
+  "schemaVersion": "cutnesting.benchmark.manifest.v1",
+  "suiteVersion": "1.0.0",
+  "methodologyVersion": "1.0.0",
+  "dimension": "1d",
+  "description": "Synthetic one-dimensional cutting cases covering proof, process loss, stock choice, remnant quality, industry workflows, failure boundaries, and scale.",
+  "cases": [
+    {
+      "id": "1d-exact-fit",
+      "file": "cases/1d-exact-fit.json",
+      "category": "exact",
+      "tags": ["exact-fit", "optimal-proof"],
+      "expected": {
+        "minimumUnplacedParts": 0,
+        "maximumUnplacedParts": 0,
+        "allowedSolverStatuses": ["optimal"]
+      }
+    },
+    {
+      "id": "1d-kerf-exact-fit",
+      "file": "cases/1d-kerf-exact-fit.json",
+      "category": "kerf-trim",
+      "tags": ["kerf-sensitive", "exact-fit", "optimal-proof"],
+      "expected": {
+        "minimumUnplacedParts": 0,
+        "maximumUnplacedParts": 0,
+        "allowedSolverStatuses": ["optimal"]
+      }
+    },
+    {
+      "id": "1d-asymmetric-trim",
+      "file": "cases/1d-asymmetric-trim.json",
+      "category": "kerf-trim",
+      "tags": ["trim", "kerf", "leftover"],
+      "expected": {
+        "minimumUnplacedParts": 0,
+        "maximumUnplacedParts": 0,
+        "allowedSolverStatuses": ["optimal"]
+      }
+    },
+    {
+      "id": "1d-offcut-threshold",
+      "file": "cases/1d-offcut-threshold.json",
+      "category": "remnant-quality",
+      "tags": ["reusable-remnant", "scrap", "threshold"],
+      "expected": {
+        "minimumUnplacedParts": 0,
+        "maximumUnplacedParts": 0,
+        "allowedSolverStatuses": ["heuristic"]
+      }
+    },
+    {
+      "id": "1d-wood-furniture",
+      "file": "cases/1d-wood-furniture.json",
+      "category": "wood",
+      "tags": ["wood", "furniture", "saw-kerf", "remnant"],
+      "expected": {
+        "minimumUnplacedParts": 0,
+        "maximumUnplacedParts": 0,
+        "allowedSolverStatuses": ["heuristic"]
+      }
+    },
+    {
+      "id": "1d-steel-fabrication",
+      "file": "cases/1d-steel-fabrication.json",
+      "category": "steel",
+      "tags": ["steel", "mixed-stock", "optimal-proof"],
+      "expected": {
+        "minimumUnplacedParts": 0,
+        "maximumUnplacedParts": 0,
+        "allowedSolverStatuses": ["optimal"]
+      }
+    },
+    {
+      "id": "1d-cost-tradeoff",
+      "file": "cases/1d-cost-tradeoff.json",
+      "category": "mixed-stock",
+      "tags": ["cost", "mixed-stock", "objective"],
+      "expected": {
+        "minimumUnplacedParts": 0,
+        "maximumUnplacedParts": 0,
+        "allowedSolverStatuses": ["optimal"]
+      }
+    },
+    {
+      "id": "1d-mixed-finite-stock",
+      "file": "cases/1d-mixed-finite-stock.json",
+      "category": "mixed-stock",
+      "tags": ["finite-inventory", "mixed-stock", "steel"],
+      "expected": {
+        "minimumUnplacedParts": 0,
+        "maximumUnplacedParts": 0,
+        "allowedSolverStatuses": ["heuristic"]
+      }
+    },
+    {
+      "id": "1d-pipe-batch",
+      "file": "cases/1d-pipe-batch.json",
+      "category": "pipe",
+      "tags": ["pipe", "batch", "trim", "kerf"],
+      "expected": {
+        "minimumUnplacedParts": 0,
+        "maximumUnplacedParts": 0,
+        "allowedSolverStatuses": ["heuristic"]
+      }
+    },
+    {
+      "id": "1d-aluminium-profile",
+      "file": "cases/1d-aluminium-profile.json",
+      "category": "aluminium",
+      "tags": ["aluminium", "profile", "repeated-cuts"],
+      "expected": {
+        "minimumUnplacedParts": 0,
+        "maximumUnplacedParts": 0,
+        "allowedSolverStatuses": ["heuristic"]
+      }
+    },
+    {
+      "id": "1d-oversized-cut",
+      "file": "cases/1d-oversized-cut.json",
+      "category": "failure-boundary",
+      "tags": ["unplaced", "oversized"],
+      "expected": {
+        "minimumUnplacedParts": 1,
+        "maximumUnplacedParts": 1,
+        "allowedSolverStatuses": ["heuristic"]
+      }
+    },
+    {
+      "id": "1d-stock-exhausted",
+      "file": "cases/1d-stock-exhausted.json",
+      "category": "failure-boundary",
+      "tags": ["unplaced", "finite-inventory"],
+      "expected": {
+        "minimumUnplacedParts": 1,
+        "maximumUnplacedParts": 1,
+        "allowedSolverStatuses": ["heuristic"]
+      }
+    },
+    {
+      "id": "1d-high-piece-count",
+      "file": "cases/1d-high-piece-count.json",
+      "category": "scale",
+      "tags": ["large", "unlimited-stock", "repeated-cuts"],
+      "expected": {
+        "minimumUnplacedParts": 0,
+        "maximumUnplacedParts": 0,
+        "allowedSolverStatuses": ["heuristic"]
+      }
+    }
+  ]
+}

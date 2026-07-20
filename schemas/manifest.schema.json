@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cutnesting.com/schemas/benchmark-manifest-v1.json",
+  "title": "CutNesting benchmark manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "suiteVersion",
+    "methodologyVersion",
+    "dimension",
+    "description",
+    "cases"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "cutnesting.benchmark.manifest.v1" },
+    "suiteVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "methodologyVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "dimension": { "const": "1d" },
+    "description": { "type": "string", "minLength": 40 },
+    "cases": {
+      "type": "array",
+      "minItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "file", "category", "tags", "expected"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^1d-[a-z0-9-]+$" },
+          "file": { "type": "string", "pattern": "^cases/[a-z0-9-]+\\.json$" },
+          "category": {
+            "enum": [
+              "exact",
+              "kerf-trim",
+              "mixed-stock",
+              "remnant-quality",
+              "wood",
+              "steel",
+              "pipe",
+              "aluminium",
+              "failure-boundary",
+              "scale"
+            ]
+          },
+          "tags": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }
+          },
+          "expected": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "minimumUnplacedParts",
+              "maximumUnplacedParts",
+              "allowedSolverStatuses"
+            ],
+            "properties": {
+              "minimumUnplacedParts": { "type": "integer", "minimum": 0 },
+              "maximumUnplacedParts": { "type": "integer", "minimum": 0 },
+              "allowedSolverStatuses": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "enum": [
+                    "heuristic",
+                    "optimal",
+                    "best_found",
+                    "not_attempted"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

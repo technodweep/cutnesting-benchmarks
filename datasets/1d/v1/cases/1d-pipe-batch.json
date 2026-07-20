@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "cutnesting.benchmark.case.1d.v1",
+  "id": "1d-pipe-batch",
+  "title": "Pipe fabrication batch",
+  "description": "A pipe-cutting batch uses four 6.5 m stock lengths with end cleanup, wheel kerf, and repeated labelled pieces.",
+  "difficulty": "medium",
+  "source": "synthetic",
+  "license": "CC-BY-4.0",
+  "provenance": "Created by Technodweep as a realistic generic linear-stock pipe scenario.",
+  "input": {
+    "material": "generic",
+    "unit": "mm",
+    "runtimeHost": "localhost",
+    "stock": [
+      {
+        "id": "pipe-6500",
+        "label": "6.5 m pipe",
+        "length": 6500,
+        "quantity": 4,
+        "cost": 72
+      }
+    ],
+    "cuts": [
+      { "id": "riser", "label": "Riser", "length": 2100, "quantity": 4 },
+      {
+        "id": "cross-member",
+        "label": "Cross member",
+        "length": 1750,
+        "quantity": 4
+      },
+      { "id": "connector", "label": "Connector", "length": 980, "quantity": 6 }
+    ],
+    "options": {
+      "kerf": 3,
+      "trimStart": 5,
+      "trimEnd": 5,
+      "goal": "minimize_waste",
+      "allowMixedStockLengths": true,
+      "scrapStrategy": "concentrate_offcuts",
+      "reuseOffcuts": true,
+      "reusableOffcutThreshold": 750,
+      "solverMode": "fast",
+      "timeLimitMs": 3000
+    }
+  }
+}

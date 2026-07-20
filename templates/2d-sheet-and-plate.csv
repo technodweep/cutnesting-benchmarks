@@ -1,0 +1,5 @@
+type,name,width,height,quantity,unit,material,grade,thickness,cost,is_remnant,grain,rotation,priority
+part,Panel A,600,420,6,mm,Mild steel,S275,10,,,none,right_angles,1
+part,Gusset plate,320,260,12,mm,Mild steel,S275,10,,,none,any,2
+stock,3000 x 1500 plate,3000,1500,2,mm,Mild steel,S275,10,120,false,none,,
+stock,1200 x 800 remnant,1200,800,1,mm,Mild steel,S275,10,,true,none,,

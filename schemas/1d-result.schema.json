@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cutnesting.com/schemas/benchmark-result-1d-v1.json",
+  "title": "CutNesting 1D benchmark run v1",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schemaVersion",
+    "suiteVersion",
+    "methodologyVersion",
+    "engine",
+    "timingPolicy",
+    "cases"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "cutnesting.benchmark.run.1d.v1" },
+    "suiteVersion": { "type": "string" },
+    "methodologyVersion": { "type": "string" },
+    "engine": {
+      "type": "object",
+      "required": ["name", "executionTarget", "productionEntryPoint"]
+    },
+    "timingPolicy": {
+      "type": "object",
+      "required": ["warmupRuns", "measuredRuns"]
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 12,
+      "items": {
+        "type": "object",
+        "required": [
+          "caseId",
+          "solverStatus",
+          "metrics",
+          "timing",
+          "validation",
+          "productionResult"
+        ],
+        "properties": {
+          "caseId": { "type": "string" },
+          "solverStatus": { "type": "string" },
+          "metrics": {
+            "type": "object",
+            "required": [
+              "stockInputLength",
+              "finishedPartLength",
+              "kerfLossLength",
+              "trimLossLength",
+              "leftoverLength",
+              "reusableRemnantLength",
+              "scrapLeftoverLength",
+              "processLossLength",
+              "disposableMaterialLength",
+              "finishedPartYieldPercent",
+              "recoveryAdjustedEfficiencyPercent",
+              "disposableMaterialPercent"
+            ]
+          },
+          "timing": {
+            "type": "object",
+            "required": ["rawSolveTimeMs", "p50SolveTimeMs", "p95SolveTimeMs"]
+          },
+          "validation": {
+            "type": "object",
+            "required": ["valid", "errors"],
+            "properties": {
+              "valid": { "const": true },
+              "errors": { "type": "array", "maxItems": 0 }
+            }
+          },
+          "productionResult": { "type": "object" }
+        }
+      }
+    }
+  }
+}

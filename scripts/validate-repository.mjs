@@ -1,0 +1,130 @@
+import { readFile, readdir, stat } from "node:fs/promises";
+import { extname, join, normalize, relative, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
+const failures = [];
+let checks = 0;
+
+function check(condition, message) {
+  checks += 1;
+  if (!condition) failures.push(message);
+}
+
+async function readJson(path) {
+  try {
+    return JSON.parse(await readFile(path, "utf8"));
+  } catch (error) {
+    failures.push(`${relative(root, path)} is not valid JSON: ${error.message}`);
+    return null;
+  }
+}
+
+function safeChild(parent, child) {
+  const candidate = resolve(parent, normalize(child));
+  const separator = process.platform === "win32" ? "\\" : "/";
+  const prefix = `${resolve(parent)}${separator}`;
+  return candidate.startsWith(prefix) ? candidate : null;
+}
+
+async function validateCases() {
+  const suiteDir = join(root, "datasets", "1d", "v1");
+  const manifest = await readJson(join(suiteDir, "manifest.json"));
+  if (!manifest) return;
+
+  check(manifest.schemaVersion === "cutnesting.benchmark.manifest.v1", "Unexpected suite schemaVersion.");
+  check(manifest.suiteVersion === "1.0.0", "The v1 directory must contain suite version 1.0.0.");
+  check(manifest.dimension === "1d", "The current manifest must declare dimension 1d.");
+  check(Array.isArray(manifest.cases) && manifest.cases.length >= 12, "The 1D suite must contain at least 12 cases.");
+
+  const ids = new Set();
+  for (const entry of manifest.cases ?? []) {
+    check(typeof entry.id === "string" && /^1d-[a-z0-9-]+$/.test(entry.id), `Invalid case id: ${entry.id}`);
+    check(!ids.has(entry.id), `Duplicate case id: ${entry.id}`);
+    ids.add(entry.id);
+
+    const casePath = safeChild(suiteDir, entry.file);
+    check(Boolean(casePath), `${entry.id} has an unsafe file path.`);
+    if (!casePath) continue;
+    const data = await readJson(casePath);
+    if (!data) continue;
+
+    check(data.id === entry.id, `${entry.id} does not match its case file id.`);
+    check(data.schemaVersion === "cutnesting.benchmark.case.1d.v1", `${entry.id} has the wrong schemaVersion.`);
+    check(data.source === "synthetic", `${entry.id} must declare synthetic source data.`);
+    check(data.license === "CC-BY-4.0", `${entry.id} must declare CC-BY-4.0.`);
+    check(typeof data.provenance === "string" && data.provenance.length >= 20, `${entry.id} needs meaningful provenance.`);
+    check(data.input?.runtimeHost === "localhost", `${entry.id} must use localhost for the benchmark request.`);
+    check(Array.isArray(data.input?.stock) && data.input.stock.length > 0, `${entry.id} needs stock definitions.`);
+    check(Array.isArray(data.input?.cuts) && data.input.cuts.length > 0, `${entry.id} needs cut definitions.`);
+
+    for (const stock of data.input?.stock ?? []) {
+      check(Number.isFinite(stock.length) && stock.length > 0, `${entry.id} contains invalid stock length.`);
+      check(stock.quantity === null || (Number.isInteger(stock.quantity) && stock.quantity > 0), `${entry.id} contains invalid stock quantity.`);
+    }
+    for (const cut of data.input?.cuts ?? []) {
+      check(Number.isFinite(cut.length) && cut.length > 0, `${entry.id} contains invalid cut length.`);
+      check(Number.isInteger(cut.quantity) && cut.quantity > 0, `${entry.id} contains invalid cut quantity.`);
+    }
+    check(entry.expected.minimumUnplacedParts <= entry.expected.maximumUnplacedParts, `${entry.id} has an inverted unplaced range.`);
+  }
+
+  const caseFiles = (await readdir(join(suiteDir, "cases"))).filter((name) => name.endsWith(".json"));
+  check(caseFiles.length === ids.size, "The cases directory and manifest must contain the same number of JSON cases.");
+}
+
+async function validateSamples() {
+  const sampleDir = join(root, "samples");
+  const manifest = await readJson(join(sampleDir, "manifest.json"));
+  if (!manifest) return;
+  check(manifest.source === "synthetic", "Sample manifest must declare synthetic source data.");
+  check(manifest.license === "CC-BY-4.0", "Sample manifest must declare CC-BY-4.0.");
+  check(Array.isArray(manifest.fixtures) && manifest.fixtures.length >= 8, "Expected at least eight geometry fixtures.");
+
+  const ids = new Set();
+  for (const fixture of manifest.fixtures ?? []) {
+    check(!ids.has(fixture.id), `Duplicate fixture id: ${fixture.id}`);
+    ids.add(fixture.id);
+    const fixturePath = safeChild(sampleDir, fixture.path);
+    check(Boolean(fixturePath), `${fixture.id} has an unsafe path.`);
+    if (!fixturePath) continue;
+    try {
+      const info = await stat(fixturePath);
+      check(info.isFile() && info.size > 0, `${fixture.id} must reference a non-empty file.`);
+    } catch {
+      failures.push(`${fixture.id} references a missing file: ${fixture.path}`);
+    }
+    check(extname(fixture.path).slice(1) === fixture.format, `${fixture.id} format does not match its extension.`);
+  }
+}
+
+async function validateTemplates() {
+  const templateDir = join(root, "templates");
+  const names = (await readdir(templateDir)).filter((name) => name.endsWith(".csv"));
+  check(names.length >= 5, "Expected four 1D CSVs and one 2D CSV.");
+  for (const name of names) {
+    const [header, ...rows] = (await readFile(join(templateDir, name), "utf8")).trim().split(/\r?\n/);
+    check(rows.length > 0, `${name} must contain sample rows.`);
+    if (name.startsWith("1d-")) {
+      check(header === "type,label,length_mm,quantity,cost,priority", `${name} has an incompatible 1D header.`);
+      check(rows.some((row) => row.startsWith("stock,")), `${name} needs a stock row.`);
+      check(rows.some((row) => row.startsWith("cut,")), `${name} needs a cut row.`);
+    } else {
+      check(header === "type,name,width,height,quantity,unit,material,grade,thickness,cost,is_remnant,grain,rotation,priority", `${name} has an incompatible 2D header.`);
+      check(rows.some((row) => row.startsWith("part,")), `${name} needs a part row.`);
+      check(rows.some((row) => row.startsWith("stock,")), `${name} needs a stock row.`);
+    }
+  }
+}
+
+await validateCases();
+await validateSamples();
+await validateTemplates();
+
+if (failures.length > 0) {
+  console.error(`Repository validation failed with ${failures.length} issue(s):`);
+  failures.forEach((failure) => console.error(`- ${failure}`));
+  process.exitCode = 1;
+} else {
+  console.log(`Repository validation passed (${checks} checks).`);
+}

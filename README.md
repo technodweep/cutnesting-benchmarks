@@ -1,0 +1,80 @@
+# CutNesting Benchmarks and Sample Files
+
+Public, versioned test data for measuring material use in one-dimensional and
+two-dimensional cutting workflows. This repository is the canonical home for
+CutNesting benchmark inputs, schemas, methodology, DXF/NC1 samples, spreadsheet
+templates, and immutable result releases.
+
+It is not a competitor leaderboard. The benchmark reports what a named engine
+version produced for fixed public inputs: feasibility, stock consumption,
+finished-part yield, reusable remnants, disposable material, solver status, and
+runtime. A result is described as globally optimal only when the engine returns
+an independently validated proof-bearing `optimal` status.
+
+## Start here
+
+- Browse the [1D benchmark dataset](datasets/1d/v1/manifest.json).
+- Read the [1D methodology](methodology/v1.md) before interpreting waste or
+  efficiency figures.
+- Download [synthetic DXF and DSTV/NC1 samples](samples/README.md).
+- Use the [CutNesting-compatible CSV templates](templates/README.md).
+- Check the exact [DSTV/NC1 subset](docs/dstv-nc1-supported-subset.md) represented
+  by the samples.
+- Read the [repository ownership contract](docs/repository-contract.md) before
+  integrating an engine runner.
+
+For practical context, use the relevant CutNesting guide rather than only its
+homepage:
+
+- [1D cut optimizer and cutting-list guide](https://cutnesting.com/1d-cut-optimizer/)
+- [2D nesting, DXF, and plate NC1 guide](https://cutnesting.com/2d-nesting-optimizer/)
+
+## Repository layout
+
+```text
+datasets/       Versioned benchmark inputs and suite manifests
+methodology/    Metric definitions, validation rules, and timing policy
+schemas/        Machine-readable benchmark contracts
+samples/        Synthetic DXF and NC1 parser/review fixtures
+templates/      Import-ready CSV examples for common materials
+results/        Immutable public result snapshots (none published yet)
+docs/           Format and integration notes
+scripts/        Dependency-free repository validation
+```
+
+## Validate the repository
+
+Node.js 20 or newer is sufficient; there are no package dependencies.
+
+```bash
+npm test
+```
+
+The check verifies every manifest reference, benchmark case identity, important
+input invariants, sample-file declaration, and CSV template header.
+
+Running the actual solver benchmark is intentionally an engine responsibility.
+The CutNesting product repository contains its production Rust adapter and pins
+the exact dataset release or commit that it consumes.
+
+## Result status
+
+No reference-machine result is published yet. Development runs must remain
+clearly labeled as local diagnostics and must not be copied into marketing
+claims. See [results/README.md](results/README.md).
+
+## Licensing
+
+- Dataset cases, sample files, templates, and documentation: CC BY 4.0. See
+  [LICENSE-DATA.md](LICENSE-DATA.md).
+- Validation and repository code: MIT. See [LICENSE](LICENSE).
+
+Every currently included case and geometry file is synthetic. Do not contribute
+customer drawings, production files, or third-party examples without documented
+permission and anonymisation.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Changes to an existing versioned suite
+must preserve reproducibility; semantic input changes require a new suite
+version.

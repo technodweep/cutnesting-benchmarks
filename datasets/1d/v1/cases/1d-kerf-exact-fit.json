@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "cutnesting.benchmark.case.1d.v1",
+  "id": "1d-kerf-exact-fit",
+  "title": "Kerf-sensitive exact fit",
+  "description": "Two 499 mm parts plus one 2 mm saw kerf exactly consume a 1000 mm stock length.",
+  "difficulty": "small",
+  "source": "synthetic",
+  "license": "CC-BY-4.0",
+  "provenance": "Created by Technodweep to distinguish finished-part yield from leftover length.",
+  "input": {
+    "material": "generic",
+    "unit": "mm",
+    "runtimeHost": "localhost",
+    "stock": [
+      {
+        "id": "stock-1000",
+        "label": "1000 mm stock",
+        "length": 1000,
+        "quantity": 1,
+        "cost": null
+      }
+    ],
+    "cuts": [
+      { "id": "part-499", "label": "499 mm part", "length": 499, "quantity": 2 }
+    ],
+    "options": {
+      "kerf": 2,
+      "trimStart": 0,
+      "trimEnd": 0,
+      "goal": "minimize_waste",
+      "allowMixedStockLengths": true,
+      "scrapStrategy": "material_only",
+      "reuseOffcuts": false,
+      "reusableOffcutThreshold": 200,
+      "solverMode": "optimal",
+      "timeLimitMs": 3000
+    }
+  }
+}

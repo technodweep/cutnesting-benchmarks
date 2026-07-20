@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "cutnesting.benchmark.case.1d.v1",
+  "id": "1d-exact-fit",
+  "title": "Small exact-fit proof",
+  "description": "Two equal finished parts exactly consume one stock length without kerf, trim, or leftover material.",
+  "difficulty": "small",
+  "source": "synthetic",
+  "license": "CC-BY-4.0",
+  "provenance": "Created by Technodweep as a minimal accounting and optimal-proof fixture.",
+  "input": {
+    "material": "generic",
+    "unit": "mm",
+    "runtimeHost": "localhost",
+    "stock": [
+      {
+        "id": "stock-1000",
+        "label": "1000 mm stock",
+        "length": 1000,
+        "quantity": 1,
+        "cost": null
+      }
+    ],
+    "cuts": [
+      { "id": "part-500", "label": "500 mm part", "length": 500, "quantity": 2 }
+    ],
+    "options": {
+      "kerf": 0,
+      "trimStart": 0,
+      "trimEnd": 0,
+      "goal": "minimize_waste",
+      "allowMixedStockLengths": true,
+      "scrapStrategy": "material_only",
+      "reuseOffcuts": false,
+      "reusableOffcutThreshold": 200,
+      "solverMode": "optimal",
+      "timeLimitMs": 3000
+    }
+  }
+}

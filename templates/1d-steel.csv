@@ -1,0 +1,6 @@
+type,label,length_mm,quantity,cost,priority
+stock,6 m steel bar,6000,8,72,
+stock,12 m steel bar,12000,3,138,
+cut,Frame upright,2350,6,,1
+cut,Cross member,1480,8,,2
+cut,Brace,865,10,,3

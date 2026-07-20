@@ -1,0 +1,6 @@
+type,label,length_mm,quantity,cost,priority
+stock,6 m aluminium profile,6000,10,86,
+stock,7 m aluminium profile,7000,4,99,
+cut,Door vertical,2080,8,,1
+cut,Door horizontal,920,12,,2
+cut,Glazing bead,455,20,,3

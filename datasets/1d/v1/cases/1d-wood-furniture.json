@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "cutnesting.benchmark.case.1d.v1",
+  "id": "1d-wood-furniture",
+  "title": "Furniture board cut list",
+  "description": "A realistic furniture batch uses standard 2400 mm boards with saw kerf, end cleanup, labels, and reusable remnants.",
+  "difficulty": "medium",
+  "source": "synthetic",
+  "license": "CC-BY-4.0",
+  "provenance": "Derived from the public CutNesting wood sample and expanded with production constraints.",
+  "input": {
+    "material": "wood",
+    "unit": "mm",
+    "runtimeHost": "localhost",
+    "stock": [
+      {
+        "id": "board-2400",
+        "label": "2400 mm furniture board",
+        "length": 2400,
+        "quantity": 8,
+        "cost": 18
+      }
+    ],
+    "cuts": [
+      { "id": "shelf", "label": "Shelf", "length": 900, "quantity": 4 },
+      { "id": "side-rail", "label": "Side rail", "length": 720, "quantity": 4 },
+      { "id": "support", "label": "Support", "length": 450, "quantity": 6 },
+      { "id": "cleat", "label": "Cleat", "length": 300, "quantity": 8 }
+    ],
+    "options": {
+      "kerf": 3,
+      "trimStart": 5,
+      "trimEnd": 5,
+      "goal": "minimize_waste",
+      "allowMixedStockLengths": true,
+      "scrapStrategy": "concentrate_offcuts",
+      "reuseOffcuts": true,
+      "reusableOffcutThreshold": 300,
+      "solverMode": "fast",
+      "timeLimitMs": 3000
+    }
+  }
+}

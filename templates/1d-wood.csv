@@ -1,0 +1,6 @@
+type,label,length_mm,quantity,cost,priority
+stock,2440 mm board,2440,10,18,
+stock,3050 mm board,3050,4,24,
+cut,Cabinet rail,720,8,,1
+cut,Cabinet stile,680,12,,2
+cut,Shelf support,410,10,,3

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "datasetVersion": "1.0.0",
+  "source": "synthetic",
+  "license": "CC-BY-4.0",
+  "provenance": "Created as deterministic CutNesting parser and import-review fixtures; no customer or production drawings are included.",
+  "description": "Deterministic synthetic geometry fixtures. Customer drawings must be approved and added separately after anonymisation.",
+  "fixtures": [
+    {
+      "id": "dxf-layer-block-insert",
+      "path": "dxf/layer-block-insert.dxf",
+      "format": "dxf",
+      "scenario": "Declared millimetres, transformed BLOCK/INSERT and effective layer",
+      "initialUnitStatus": "declared",
+      "itemStatuses": ["ready"],
+      "reportIssueCodes": [],
+      "widthMm": 100,
+      "heightMm": 200,
+      "holeCount": 0
+    },
+    {
+      "id": "dxf-unitless-open-contour",
+      "path": "dxf/unitless-open-contour.dxf",
+      "format": "dxf",
+      "scenario": "Unitless open contour is blocked without silent closure",
+      "initialUnitStatus": "requires_confirmation",
+      "itemStatuses": [],
+      "reportIssueCodes": ["unit_confirmation_required", "parse_failed"]
+    },
+    {
+      "id": "dxf-unitless-rectangle",
+      "path": "dxf/unitless-rectangle.dxf",
+      "format": "dxf",
+      "scenario": "Valid unitless contour requires explicit physical-unit confirmation",
+      "initialUnitStatus": "requires_confirmation",
+      "confirmUnit": "mm",
+      "itemStatuses": ["ready"],
+      "reportIssueCodes": [],
+      "widthMm": 120,
+      "heightMm": 80,
+      "holeCount": 0
+    },
+    {
+      "id": "dxf-unsupported-entity",
+      "path": "dxf/unsupported-entity.dxf",
+      "format": "dxf",
+      "scenario": "Supported boundary plus unsupported source entity requires review",
+      "initialUnitStatus": "declared",
+      "itemStatuses": ["needs_review"],
+      "reportIssueCodes": ["source_geometry_review"],
+      "widthMm": 150,
+      "heightMm": 75,
+      "holeCount": 0
+    },
+    {
+      "id": "dxf-self-intersection",
+      "path": "dxf/self-intersection.dxf",
+      "format": "dxf",
+      "scenario": "Self-intersecting collision geometry is unsupported",
+      "initialUnitStatus": "declared",
+      "itemStatuses": ["unsupported"],
+      "reportIssueCodes": [],
+      "itemIssueCodes": ["outer_zero_area", "outer_self_intersection"]
+    },
+    {
+      "id": "nc1-plate-radius",
+      "path": "nc1/plate-radius.nc1",
+      "format": "nc1",
+      "scenario": "Plate profile B with supported radius and internal contour",
+      "initialUnitStatus": "declared",
+      "itemStatuses": ["ready"],
+      "reportIssueCodes": [],
+      "widthMm": 1000,
+      "heightMm": 500,
+      "holeCount": 1,
+      "minimumOuterVertices": 6
+    },
+    {
+      "id": "nc1-unsupported-profile",
+      "path": "nc1/unsupported-profile.nc1",
+      "format": "nc1",
+      "scenario": "Non-plate DSTV profile is blocked",
+      "initialUnitStatus": "declared",
+      "itemStatuses": [],
+      "reportIssueCodes": ["parse_failed"]
+    },
+    {
+      "id": "nc1-radius-too-large",
+      "path": "nc1/radius-too-large.nc1",
+      "format": "nc1",
+      "scenario": "Ambiguous oversized DSTV radius is blocked",
+      "initialUnitStatus": "declared",
+      "itemStatuses": [],
+      "reportIssueCodes": ["parse_failed"]
+    }
+  ]
+}

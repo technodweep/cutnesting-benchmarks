@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "cutnesting.benchmark.case.1d.v1",
+  "id": "1d-stock-exhausted",
+  "title": "Finite inventory exhausted",
+  "description": "Two required parts compete for one stock piece, so the result must account for one placed and one unplaced part.",
+  "difficulty": "small",
+  "source": "synthetic",
+  "license": "CC-BY-4.0",
+  "provenance": "Created by Technodweep to exercise finite-inventory feasibility reporting.",
+  "input": {
+    "material": "generic",
+    "unit": "mm",
+    "runtimeHost": "localhost",
+    "stock": [
+      {
+        "id": "stock-1000",
+        "label": "1000 mm stock",
+        "length": 1000,
+        "quantity": 1,
+        "cost": null
+      }
+    ],
+    "cuts": [
+      { "id": "part-600", "label": "600 mm part", "length": 600, "quantity": 2 }
+    ],
+    "options": {
+      "kerf": 0,
+      "trimStart": 0,
+      "trimEnd": 0,
+      "goal": "minimize_waste",
+      "allowMixedStockLengths": true,
+      "scrapStrategy": "material_only",
+      "reuseOffcuts": false,
+      "reusableOffcutThreshold": 300,
+      "solverMode": "fast",
+      "timeLimitMs": 3000
+    }
+  }
+}

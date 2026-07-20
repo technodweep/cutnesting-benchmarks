@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "cutnesting.benchmark.case.1d.v1",
+  "id": "1d-steel-fabrication",
+  "title": "Steel fabrication mixed stock",
+  "description": "A fabrication batch selects between finite 6 m and 12 m steel stock while accounting for abrasive-cut kerf.",
+  "difficulty": "medium",
+  "source": "synthetic",
+  "license": "CC-BY-4.0",
+  "provenance": "Derived from the tested public CutNesting steel example and lower-bound proof fixture.",
+  "input": {
+    "material": "steel",
+    "unit": "mm",
+    "runtimeHost": "localhost",
+    "stock": [
+      {
+        "id": "steel-6000",
+        "label": "6 m steel length",
+        "length": 6000,
+        "quantity": 10,
+        "cost": null
+      },
+      {
+        "id": "steel-12000",
+        "label": "12 m steel length",
+        "length": 12000,
+        "quantity": 4,
+        "cost": null
+      }
+    ],
+    "cuts": [
+      {
+        "id": "frame-a",
+        "label": "Frame member A",
+        "length": 1450,
+        "quantity": 6
+      },
+      {
+        "id": "frame-b",
+        "label": "Frame member B",
+        "length": 1220,
+        "quantity": 4
+      },
+      { "id": "brace", "label": "Brace", "length": 875, "quantity": 8 },
+      {
+        "id": "short-support",
+        "label": "Short support",
+        "length": 560,
+        "quantity": 10
+      },
+      {
+        "id": "plate-strip",
+        "label": "Plate strip",
+        "length": 320,
+        "quantity": 12
+      }
+    ],
+    "options": {
+      "kerf": 3,
+      "trimStart": 0,
+      "trimEnd": 0,
+      "goal": "minimize_waste",
+      "allowMixedStockLengths": true,
+      "scrapStrategy": "material_only",
+      "reuseOffcuts": false,
+      "reusableOffcutThreshold": 1000,
+      "solverMode": "optimal",
+      "timeLimitMs": 10000
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "cutnesting-benchmarks",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Public benchmark datasets and sample files for cutting and nesting workflows.",
+  "scripts": {
+    "test": "node scripts/validate-repository.mjs",
+    "validate": "node scripts/validate-repository.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "CC-BY-4.0"
+}

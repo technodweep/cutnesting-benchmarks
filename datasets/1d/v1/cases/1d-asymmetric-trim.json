@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "cutnesting.benchmark.case.1d.v1",
+  "id": "1d-asymmetric-trim",
+  "title": "Asymmetric trim accounting",
+  "description": "A single bar carries two parts while start trim, end trim, kerf, and leftover are all non-zero.",
+  "difficulty": "small",
+  "source": "synthetic",
+  "license": "CC-BY-4.0",
+  "provenance": "Created by Technodweep to exercise the complete per-stock material balance.",
+  "input": {
+    "material": "wood",
+    "unit": "mm",
+    "runtimeHost": "localhost",
+    "stock": [
+      {
+        "id": "board-2400",
+        "label": "2400 mm board",
+        "length": 2400,
+        "quantity": 1,
+        "cost": null
+      }
+    ],
+    "cuts": [
+      {
+        "id": "rail-1000",
+        "label": "1000 mm rail",
+        "length": 1000,
+        "quantity": 2
+      }
+    ],
+    "options": {
+      "kerf": 3,
+      "trimStart": 10,
+      "trimEnd": 15,
+      "goal": "minimize_waste",
+      "allowMixedStockLengths": true,
+      "scrapStrategy": "material_only",
+      "reuseOffcuts": true,
+      "reusableOffcutThreshold": 300,
+      "solverMode": "optimal",
+      "timeLimitMs": 3000
+    }
+  }
+}

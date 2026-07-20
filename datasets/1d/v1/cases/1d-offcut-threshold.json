@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "cutnesting.benchmark.case.1d.v1",
+  "id": "1d-offcut-threshold",
+  "title": "Reusable offcut threshold",
+  "description": "Two stock pieces produce one reusable 50 mm remnant and one 30 mm scrap leftover under a declared threshold.",
+  "difficulty": "small",
+  "source": "synthetic",
+  "license": "CC-BY-4.0",
+  "provenance": "Created by Technodweep to test reusable-remnant and scrap classification.",
+  "input": {
+    "material": "generic",
+    "unit": "mm",
+    "runtimeHost": "localhost",
+    "stock": [
+      {
+        "id": "stock-100",
+        "label": "100 mm stock",
+        "length": 100,
+        "quantity": 2,
+        "cost": null
+      }
+    ],
+    "cuts": [
+      { "id": "part-70", "label": "70 mm part", "length": 70, "quantity": 1 },
+      { "id": "part-50", "label": "50 mm part", "length": 50, "quantity": 1 }
+    ],
+    "options": {
+      "kerf": 0,
+      "trimStart": 0,
+      "trimEnd": 0,
+      "goal": "minimize_waste",
+      "allowMixedStockLengths": true,
+      "scrapStrategy": "material_only",
+      "reuseOffcuts": true,
+      "reusableOffcutThreshold": 50,
+      "solverMode": "fast",
+      "timeLimitMs": 3000
+    }
+  }
+}

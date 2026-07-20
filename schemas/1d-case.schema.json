@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cutnesting.com/schemas/benchmark-case-1d-v1.json",
+  "title": "CutNesting 1D benchmark case v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "title",
+    "description",
+    "difficulty",
+    "source",
+    "license",
+    "provenance",
+    "input"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "cutnesting.benchmark.case.1d.v1" },
+    "id": { "type": "string", "pattern": "^1d-[a-z0-9-]+$" },
+    "title": { "type": "string", "minLength": 8 },
+    "description": { "type": "string", "minLength": 40 },
+    "difficulty": { "enum": ["small", "medium", "large"] },
+    "source": { "const": "synthetic" },
+    "license": { "const": "CC-BY-4.0" },
+    "provenance": { "type": "string", "minLength": 20 },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "material",
+        "unit",
+        "runtimeHost",
+        "stock",
+        "cuts",
+        "options"
+      ],
+      "properties": {
+        "material": { "enum": ["generic", "wood", "steel"] },
+        "unit": { "enum": ["mm", "cm", "meter", "inch", "feet"] },
+        "runtimeHost": { "const": "localhost" },
+        "stock": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "label", "length", "quantity", "cost"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "label": { "type": "string", "minLength": 1 },
+              "length": { "type": "number", "exclusiveMinimum": 0 },
+              "quantity": {
+                "oneOf": [
+                  { "type": "integer", "minimum": 1 },
+                  { "type": "null" }
+                ]
+              },
+              "cost": {
+                "oneOf": [
+                  { "type": "number", "minimum": 0 },
+                  { "type": "null" }
+                ]
+              }
+            }
+          }
+        },
+        "cuts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "label", "length", "quantity"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "label": { "type": "string", "minLength": 1 },
+              "length": { "type": "number", "exclusiveMinimum": 0 },
+              "quantity": { "type": "integer", "minimum": 1 },
+              "priority": { "type": "integer" }
+            }
+          }
+        },
+        "options": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kerf",
+            "trimStart",
+            "trimEnd",
+            "goal",
+            "allowMixedStockLengths",
+            "scrapStrategy",
+            "reuseOffcuts",
+            "reusableOffcutThreshold",
+            "solverMode",
+            "timeLimitMs"
+          ],
+          "properties": {
+            "kerf": { "type": "number", "minimum": 0 },
+            "trimStart": { "type": "number", "minimum": 0 },
+            "trimEnd": { "type": "number", "minimum": 0 },
+            "goal": {
+              "enum": ["minimize_waste", "fewest_stock", "minimize_cost"]
+            },
+            "allowMixedStockLengths": { "type": "boolean" },
+            "scrapStrategy": {
+              "enum": [
+                "material_only",
+                "concentrate_offcuts",
+                "minimize_tiny_scrap",
+                "prefer_exact_bars"
+              ]
+            },
+            "reuseOffcuts": { "type": "boolean" },
+            "reusableOffcutThreshold": { "type": "number", "minimum": 0 },
+            "solverMode": { "enum": ["auto", "fast", "optimal"] },
+            "timeLimitMs": { "enum": [1000, 3000, 5000, 10000, 100000] }
+          }
+        }
+      }
+    }
+  }
+}

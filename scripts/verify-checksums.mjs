@@ -31,11 +31,22 @@ if (write) {
   }
   if (actual !== expected) {
     console.error("SHA256SUMS is missing or stale.");
+    reportDifference(actual, expected);
     console.error("Run npm run generate:checksums and commit the result.");
     process.exitCode = 1;
   } else {
     console.log(`Checksum verification passed (${lines.length} files).`);
   }
+}
+
+function reportDifference(actual, expected) {
+  const actualLines = new Set(actual.split(/\r?\n/u).filter(Boolean));
+  const expectedLines = new Set(expected.split(/\r?\n/u).filter(Boolean));
+  const missing = [...expectedLines].filter((line) => !actualLines.has(line));
+  const stale = [...actualLines].filter((line) => !expectedLines.has(line));
+
+  for (const line of missing) console.error(`Expected: ${line}`);
+  for (const line of stale) console.error(`Found:    ${line}`);
 }
 
 async function walk(directory) {

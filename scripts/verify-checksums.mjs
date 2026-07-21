@@ -52,6 +52,7 @@ function reportDifference(actual, expected) {
 async function walk(directory) {
   const output = [];
   for (const entry of await readdir(directory, { withFileTypes: true })) {
+    if (entry.name === ".git") continue;
     if (entry.isDirectory() && ignoredDirectories.has(entry.name)) continue;
     const path = join(directory, entry.name);
     if (entry.isDirectory()) output.push(...(await walk(path)));

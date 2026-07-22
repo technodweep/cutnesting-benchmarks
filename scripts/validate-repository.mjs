@@ -523,11 +523,182 @@ async function validateResults() {
   );
 }
 
+async function validate2dResults() {
+  const resultDir = join(root, "results", "2d", "v1.1.0");
+  const resultPath = join(resultDir, "reference-windows-x64-i5-9400f.json");
+  const summaryPath = join(
+    resultDir,
+    "reference-windows-x64-i5-9400f.summary.csv",
+  );
+  const report = await readJson(resultPath);
+  const manifest = await readJson(
+    join(root, "datasets", "2d", "v1", "manifest.json"),
+  );
+  if (!report || !manifest) return;
+
+  check(
+    report.schemaVersion === "cutnesting.benchmark.run.2d.v1",
+    "The published 2D result has the wrong schemaVersion.",
+  );
+  check(
+    report.suiteVersion === manifest.suiteVersion,
+    "2D result and suite versions differ.",
+  );
+  check(
+    report.methodologyVersion === manifest.methodologyVersion,
+    "2D result and methodology versions differ.",
+  );
+  check(
+    report.engine?.executionTarget === "native-rust",
+    "The 2D reference result must declare native-rust.",
+  );
+  check(
+    report.timingPolicy?.warmupRuns === 3,
+    "The 2D reference result must contain three warmups.",
+  );
+  check(
+    report.timingPolicy?.measuredRuns === 30,
+    "The 2D reference result must contain 30 measured runs.",
+  );
+  check(
+    report.source?.dirty === false,
+    "The 2D reference engine worktree must be clean.",
+  );
+  check(
+    report.source?.commit === "b974023d6c66aa19959dd8d9f2dc1e88fb56cefb",
+    "The 2D reference engine commit changed unexpectedly.",
+  );
+  check(
+    report.datasetSource?.dirty === false,
+    "The 2D reference dataset worktree must be clean.",
+  );
+  check(
+    report.datasetSource?.ref === "v1.1.0",
+    "The 2D reference result must name dataset tag v1.1.0.",
+  );
+  check(
+    report.datasetSource?.commit === "403f9c4eaea7757d2ba6106e917d4d7657675c72",
+    "The 2D reference dataset commit changed unexpectedly.",
+  );
+  check(
+    report.interpretation?.limitation?.includes(
+      "not disposable manufacturing waste",
+    ),
+    "The 2D result must preserve the unused-area limitation.",
+  );
+  check(
+    Array.isArray(report.cases) &&
+      report.cases.length === manifest.cases.length,
+    "The 2D reference result must contain every suite case.",
+  );
+
+  const expectedIds = new Set(manifest.cases.map((entry) => entry.id));
+  const resultIds = new Set();
+  for (const result of report.cases ?? []) {
+    resultIds.add(result.caseId);
+    check(
+      expectedIds.has(result.caseId),
+      `Unknown 2D result case: ${result.caseId}`,
+    );
+    check(
+      result.validation?.valid === true,
+      `${result.caseId} did not pass independent 2D validation.`,
+    );
+    check(
+      result.validation?.errors?.length === 0,
+      `${result.caseId} contains 2D validation errors.`,
+    );
+    check(
+      result.validation?.areaAccountingValid === true,
+      `${result.caseId} did not pass area accounting.`,
+    );
+    check(
+      result.validation?.solverInvariantsValid === true,
+      `${result.caseId} did not pass production solver invariants.`,
+    );
+    check(
+      result.timing?.rawSolveTimeMs?.length ===
+        report.timingPolicy.measuredRuns,
+      `${result.caseId} has an incomplete 2D timing series.`,
+    );
+    check(
+      result.timing?.rawSolveTimeMs?.every(
+        (value) => Number.isFinite(value) && value >= 0,
+      ),
+      `${result.caseId} contains an invalid 2D timing sample.`,
+    );
+
+    const metric = result.metrics ?? {};
+    check(
+      Math.abs(
+        metric.totalSheetArea -
+          (metric.placedPartArea + metric.estimatedUnusedArea),
+      ) <= 0.01,
+      `${result.caseId} does not satisfy 2D area balance.`,
+    );
+    check(
+      Math.abs(
+        metric.utilizationPercent + metric.estimatedUnusedAreaPercent - 100,
+      ) <= 0.001,
+      `${result.caseId} has inconsistent utilization percentages.`,
+    );
+    check(
+      metric.placedParts + metric.unplacedParts === metric.totalParts,
+      `${result.caseId} has inconsistent part counts.`,
+    );
+  }
+  check(
+    resultIds.size === expectedIds.size,
+    "The 2D reference result contains duplicate or missing cases.",
+  );
+
+  const artifactGroups = [
+    [report.artifacts?.manifest],
+    report.artifacts?.cases,
+    report.artifacts?.schemas,
+  ];
+  for (const artifact of artifactGroups.flat().filter(Boolean)) {
+    const artifactPath = safeChild(root, artifact.path);
+    check(
+      Boolean(artifactPath),
+      `2D result artifact has an unsafe path: ${artifact.path}`,
+    );
+    if (!artifactPath) continue;
+    const content = await readFile(artifactPath);
+    const sha256 = createHash("sha256").update(content).digest("hex");
+    check(
+      content.length === artifact.bytes,
+      `2D result artifact byte count changed: ${artifact.path}`,
+    );
+    check(
+      sha256 === artifact.sha256,
+      `2D result artifact hash changed: ${artifact.path}`,
+    );
+  }
+
+  const summaryLines = (await readFile(summaryPath, "utf8"))
+    .trim()
+    .split(/\r?\n/u);
+  check(
+    summaryLines.length === manifest.cases.length + 1,
+    "The 2D result summary has the wrong row count.",
+  );
+  const summaryIds = new Set(
+    summaryLines.slice(1).map((line) => line.split(",", 1)[0]),
+  );
+  check(
+    summaryIds.size === expectedIds.size &&
+      [...expectedIds].every((id) => summaryIds.has(id)),
+    "The 2D result summary must contain every suite case exactly once.",
+  );
+}
+
 await validateCases();
 await validate2dCases();
 await validateSamples();
 await validateTemplates();
 await validateResults();
+await validate2dResults();
 
 if (failures.length > 0) {
   console.error(

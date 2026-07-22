@@ -1,0 +1,1942 @@
+{
+  "schemaVersion": "cutnesting.benchmark.run.2d.v1",
+  "suiteVersion": "1.0.0",
+  "methodologyVersion": "1.0.0",
+  "suiteDescription": "Synthetic two-dimensional nesting cases covering exact area accounting, realistic sheet and plate grids, irregular remnant geometry and finite-stock failure boundaries.",
+  "engine": {
+    "name": "nesting-2d-wasm",
+    "version": "0.1.0",
+    "executionTarget": "native-rust",
+    "productionEntryPoint": "optimize_nest"
+  },
+  "timingPolicy": {
+    "warmupRuns": 3,
+    "measuredRuns": 30,
+    "boundary": "synchronous production engine call only"
+  },
+  "cases": [
+    {
+      "caseId": "2d-exact-square-grid",
+      "title": "Exact square grid",
+      "description": "Four equal square parts exactly cover one square sheet with zero gap and edge margin, providing a minimal area-accounting fixture.",
+      "difficulty": "small",
+      "category": "exact",
+      "tags": ["exact-fit", "area-accounting", "deterministic"],
+      "inputFile": "cases/2d-exact-square-grid.json",
+      "source": "synthetic",
+      "license": "CC-BY-4.0",
+      "provenance": "Created by Technodweep as a deterministic exact-area and complete-placement fixture.",
+      "solverStatus": "completed",
+      "metrics": {
+        "sheetsUsed": 1,
+        "totalParts": 4,
+        "placedParts": 4,
+        "unplacedParts": 0,
+        "totalSheetArea": 1000000,
+        "placedPartArea": 1000000,
+        "estimatedUnusedArea": 0,
+        "utilizationPercent": 100,
+        "estimatedUnusedAreaPercent": 0
+      },
+      "timing": {
+        "rawSolveTimeMs": [
+          0.5473, 0.583, 0.5548, 0.5923, 0.586, 0.8272, 0.6832, 0.5638, 0.549,
+          0.5998, 0.5799, 0.5658, 0.5634, 0.562, 0.5554, 0.5572, 0.5652, 0.5595,
+          0.5638, 0.561, 0.5512, 0.5573, 0.5679, 0.5613, 0.5648, 0.652, 0.6105,
+          0.5702, 0.5708, 0.5664
+        ],
+        "p50SolveTimeMs": 0.5648,
+        "p95SolveTimeMs": 0.6832
+      },
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "areaAccountingValid": true,
+        "solverInvariantsValid": true
+      },
+      "productionResult": {
+        "schemaVersion": 1,
+        "sheets": [
+          {
+            "cost": null,
+            "estimatedLeftoverArea": 0,
+            "geometry": {
+              "holes": [],
+              "outer": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 1000,
+                  "y": 0
+                },
+                {
+                  "x": 1000,
+                  "y": 1000
+                },
+                {
+                  "x": 0,
+                  "y": 1000
+                }
+              ]
+            },
+            "height": 1000,
+            "isRemnant": false,
+            "materialGroup": "synthetic::exact::1",
+            "placedPartArea": 1000000,
+            "placements": [
+              {
+                "area": 250000,
+                "bounds": {
+                  "maxX": 500,
+                  "maxY": 500,
+                  "minX": 0,
+                  "minY": 0
+                },
+                "holes": [],
+                "locked": false,
+                "manuallyEdited": false,
+                "mirrored": false,
+                "outer": [
+                  {
+                    "x": 0,
+                    "y": 0
+                  },
+                  {
+                    "x": 500,
+                    "y": 0
+                  },
+                  {
+                    "x": 500,
+                    "y": 500
+                  },
+                  {
+                    "x": 0,
+                    "y": 500
+                  }
+                ],
+                "partDefinitionId": "square-panel",
+                "partInstanceId": "square-panel-1",
+                "partName": "Square panel",
+                "rotationDeg": 0,
+                "sheetInstanceId": "square-sheet-1",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "area": 250000,
+                "bounds": {
+                  "maxX": 1000,
+                  "maxY": 500,
+                  "minX": 500,
+                  "minY": 0
+                },
+                "holes": [],
+                "locked": false,
+                "manuallyEdited": false,
+                "mirrored": false,
+                "outer": [
+                  {
+                    "x": 500,
+                    "y": 0
+                  },
+                  {
+                    "x": 1000,
+                    "y": 0
+                  },
+                  {
+                    "x": 1000,
+                    "y": 500
+                  },
+                  {
+                    "x": 500,
+                    "y": 500
+                  }
+                ],
+                "partDefinitionId": "square-panel",
+                "partInstanceId": "square-panel-2",
+                "partName": "Square panel",
+                "rotationDeg": 0,
+                "sheetInstanceId": "square-sheet-1",
+                "x": 500,
+                "y": 0
+              },
+              {
+                "area": 250000,
+                "bounds": {
+                  "maxX": 500,
+                  "maxY": 1000,
+                  "minX": 0,
+                  "minY": 500
+                },
+                "holes": [],
+                "locked": false,
+                "manuallyEdited": false,
+                "mirrored": false,
+                "outer": [
+                  {
+                    "x": 0,
+                    "y": 500
+                  },
+                  {
+                    "x": 500,
+                    "y": 500
+                  },
+                  {
+                    "x": 500,
+                    "y": 1000
+                  },
+                  {
+                    "x": 0,
+                    "y": 1000
+                  }
+                ],
+                "partDefinitionId": "square-panel",
+                "partInstanceId": "square-panel-3",
+                "partName": "Square panel",
+                "rotationDeg": 0,
+                "sheetInstanceId": "square-sheet-1",
+                "x": 0,
+                "y": 500
+              },
+              {
+                "area": 250000,
+                "bounds": {
+                  "maxX": 1000,
+                  "maxY": 1000,
+                  "minX": 500,
+                  "minY": 500
+                },
+                "holes": [],
+                "locked": false,
+                "manuallyEdited": false,
+                "mirrored": false,
+                "outer": [
+                  {
+                    "x": 500,
+                    "y": 500
+                  },
+                  {
+                    "x": 1000,
+                    "y": 500
+                  },
+                  {
+                    "x": 1000,
+                    "y": 1000
+                  },
+                  {
+                    "x": 500,
+                    "y": 1000
+                  }
+                ],
+                "partDefinitionId": "square-panel",
+                "partInstanceId": "square-panel-4",
+                "partName": "Square panel",
+                "rotationDeg": 0,
+                "sheetInstanceId": "square-sheet-1",
+                "x": 500,
+                "y": 500
+              }
+            ],
+            "sheetDefinitionId": "square-sheet",
+            "sheetInstanceId": "square-sheet-1",
+            "sheetName": "1000 x 1000 sheet",
+            "usableArea": 1000000,
+            "utilizationPercent": 100,
+            "width": 1000
+          }
+        ],
+        "solver": {
+          "deterministicSeed": 2026072201,
+          "engine": "wasm",
+          "evaluatedCandidates": 32,
+          "invariantErrors": [],
+          "invariantsValid": true,
+          "searchTimeMs": 0.3046875,
+          "status": "completed",
+          "strategiesAttempted": 2
+        },
+        "summary": {
+          "estimatedLeftoverArea": 0,
+          "placedPartArea": 1000000,
+          "placedParts": 4,
+          "sheetsUsed": 1,
+          "totalKnownCost": 0,
+          "totalParts": 4,
+          "totalSheetArea": 1000000,
+          "unknownCostSheets": 1,
+          "unplacedParts": 0,
+          "utilizationPercent": 100
+        },
+        "unplaced": [],
+        "warnings": [
+          "This beta result is a deterministic heuristic, not a proof of globally optimal nesting.",
+          "Part-in-hole placement and machine toolpath generation are not enabled."
+        ]
+      }
+    },
+    {
+      "caseId": "2d-steel-plate-grid",
+      "title": "Steel plate panel grid",
+      "description": "Twelve repeated steel panels are nested on one 3000 by 1500 millimetre plate with a 10 millimetre part gap and edge margin.",
+      "difficulty": "medium",
+      "category": "steel",
+      "tags": ["steel-plate", "part-gap", "edge-margin", "realistic-scale"],
+      "inputFile": "cases/2d-steel-plate-grid.json",
+      "source": "synthetic",
+      "license": "CC-BY-4.0",
+      "provenance": "Created by Technodweep as a realistic-scale synthetic steel plate utilization case.",
+      "solverStatus": "completed",
+      "metrics": {
+        "sheetsUsed": 1,
+        "totalParts": 12,
+        "placedParts": 12,
+        "unplacedParts": 0,
+        "totalSheetArea": 4500000,
+        "placedPartArea": 4204800,
+        "estimatedUnusedArea": 295200,
+        "utilizationPercent": 93.44,
+        "estimatedUnusedAreaPercent": 6.56
+      },
+      "timing": {
+        "rawSolveTimeMs": [
+          7.813, 8.1806, 8.4191, 8.5063, 8.1033, 7.9439, 8.0248, 7.8844, 8.2195,
+          7.8306, 7.9972, 7.8411, 7.9251, 7.8636, 7.9394, 7.8355, 8.4091,
+          8.1935, 8.3622, 8.0422, 7.9066, 8.0936, 7.8641, 7.9261, 7.8366,
+          8.1902, 7.8393, 8.188, 7.824, 8.0239
+        ],
+        "p50SolveTimeMs": 7.9439,
+        "p95SolveTimeMs": 8.4191
+      },
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "areaAccountingValid": true,
+        "solverInvariantsValid": true
+      },
+      "productionResult": {
+        "schemaVersion": 1,
+        "sheets": [
+          {
+            "cost": 180,
+            "estimatedLeftoverArea": 295200,
+            "geometry": {
+              "holes": [],
+              "outer": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 3000,
+                  "y": 0
+                },
+                {
+                  "x": 3000,
+                  "y": 1500
+                },
+                {
+                  "x": 0,
+                  "y": 1500
+                }
+              ]
+            },
+            "height": 1500,
+            "isRemnant": false,
+            "materialGroup": "steel::s275::6",
+            "placedPartArea": 4204800,
+            "placements": [
+              {
+                "area": 350400,
+                "bounds": {
+                  "maxX": 740,
+                  "maxY": 490,
+                  "minX": 10,
+                  "minY": 10
+                },
+                "holes": [],
+                "locked": false,
+                "manuallyEdited": false,
+                "mirrored": false,
+                "outer": [
+                  {
+                    "x": 10,
+                    "y": 10
+                  },
+                  {
+                    "x": 740,
+                    "y": 10
+                  },
+                  {
+                    "x": 740,
+                    "y": 490
+                  },
+                  {
+                    "x": 10,
+                    "y": 490
+                  }
+                ],
+                "partDefinitionId": "steel-panel-730x480",
+                "partInstanceId": "steel-panel-730x480-1",
+                "partName": "Steel panel 730 x 480",
+                "rotationDeg": 0,
+                "sheetInstanceId": "steel-plate-3000x1500-1",
+                "x": 10,
+                "y": 10
+              },
+              {
+                "area": 350400,
+                "bounds": {
+                  "maxX": 1480,
+                  "maxY": 490,
+                  "minX": 750,
+                  "minY": 10
+                },
+                "holes": [],
+                "locked": false,
+                "manuallyEdited": false,
+                "mirrored": false,
+                "outer": [
+                  {
+                    "x": 750,
+                    "y": 10
+                  },
+                  {
+                    "x": 1480,
+                    "y": 10
+                  },
+                  {
+                    "x": 1480,
+                    "y": 490
+                  },
+                  {
+                    "x": 750,
+                    "y": 490
+                  }
+                ],
+                "partDefinitionId": "steel-panel-730x480",
+                "partInstanceId": "steel-panel-730x480-2",
+                "partName": "Steel panel 730 x 480",
+                "rotationDeg": 0,
+                "sheetInstanceId": "steel-plate-3000x1500-1",
+                "x": 750,
+                "y": 10
+              },
+              {
+                "area": 350400,
+                "bounds": {
+                  "maxX": 2220,
+                  "maxY": 490,
+                  "minX": 1490,
+                  "minY": 10
+                },
+                "holes": [],
+                "locked": false,
+                "manuallyEdited": false,
+                "mirrored": false,
+                "outer": [
+                  {
+                    "x": 1490,
+                    "y": 10
+                  },
+                  {
+                    "x": 2220,
+                    "y": 10
+                  },
+                  {
+                    "x": 2220,
+                    "y": 490
+                  },
+                  {
+                    "x": 1490,
+                    "y": 490
+                  }
+                ],
+                "partDefinitionId": "steel-panel-730x480",
+                "partInstanceId": "steel-panel-730x480-3",
+                "partName": "Steel panel 730 x 480",
+                "rotationDeg": 0,
+                "sheetInstanceId": "steel-plate-3000x1500-1",
+                "x": 1490,
+                "y": 10
+              },
+              {
+                "area": 350400,
+                "bounds": {
+                  "maxX": 2960,
+                  "maxY": 490,
+                  "minX": 2230,
+                  "minY": 10
+                },
+                "holes": [],
+                "locked": false,
+                "manuallyEdited": false,
+                "mirrored": false,
+                "outer": [
+                  {
+                    "x": 2230,
+                    "y": 10
+                  },
+                  {
+                    "x": 2960,
+                    "y": 10
+                  },
+                  {
+                    "x": 2960,
+                    "y": 490
+                  },
+                  {
+                    "x": 2230,
+                    "y": 490
+                  }
+                ],
+                "partDefinitionId": "steel-panel-730x480",
+                "partInstanceId": "steel-panel-730x480-4",
+                "partName": "Steel panel 730 x 480",
+                "rotationDeg": 0,
+                "sheetInstanceId": "steel-plate-3000x1500-1",
+                "x": 2230,
+                "y": 10
+              },
+              {
+                "area": 350400,
+                "bounds": {
+                  "maxX": 740,
+                  "maxY": 980,
+                  "minX": 10,
+                  "minY": 500
+                },
+                "holes": [],
+                "locked": false,
+                "manuallyEdited": false,
+                "mirrored": false,
+                "outer": [
+                  {
+                    "x": 10,
+                    "y": 500
+                  },
+                  {
+                    "x": 740,
+                    "y": 500
+                  },
+                  {
+                    "x": 740,
+                    "y": 980
+                  },
+                  {
+                    "x": 10,
+                    "y": 980
+                  }
+                ],
+                "partDefinitionId": "steel-panel-730x480",
+                "partInstanceId": "steel-panel-730x480-5",
+                "partName": "Steel panel 730 x 480",
+                "rotationDeg": 0,
+                "sheetInstanceId": "steel-plate-3000x1500-1",
+                "x": 10,
+                "y": 500
+              },
+              {
+                "area": 350400,
+                "bounds": {
+                  "maxX": 1480,
+                  "maxY": 980,
+                  "minX": 750,
+                  "minY": 500
+                },
+                "holes": [],
+                "locked": false,
+                "manuallyEdited": false,
+                "mirrored": false,
+                "outer": [
+                  {
+                    "x": 750,
+                    "y": 500
+                  },
+                  {
+                    "x": 1480,
+                    "y": 500
+                  },
+                  {
+                    "x": 1480,
+                    "y": 980
+                  },
+                  {
+                    "x": 750,
+                    "y": 980
+                  }
+                ],
+                "partDefinitionId": "steel-panel-730x480",
+                "partInstanceId": "steel-panel-730x480-6",
+                "partName": "Steel panel 730 x 480",
+                "rotationDeg": 0,
+                "sheetInstanceId": "steel-plate-3000x1500-1",
+                "x": 750,
+                "y": 500
+              },
+              {
+                "area": 350400,
+                "bounds": {
+                  "maxX": 2220,
+                  "maxY": 980,
+                  "minX": 1490,
+                  "minY": 500
+                },
+                "holes": [],
+                "locked": false,
+                "manuallyEdited": false,
+                "mirrored": false,
+                "outer": [
+                  {
+                    "x": 1490,
+                    "y": 500
+                  },
+                  {
+                    "x": 2220,
+                    "y": 500
+                  },
+                  {
+                    "x": 2220,
+                    "y": 980
+                  },
+                  {
+                    "x": 1490,
+                    "y": 980
+                  }
+                ],
+                "partDefinitionId": "steel-panel-730x480",
+                "partInstanceId": "steel-panel-730x480-7",
+                "partName": "Steel panel 730 x 480",
+                "rotationDeg": 0,
+                "sheetInstanceId": "steel-plate-3000x1500-1",
+                "x": 1490,
+                "y": 500
+              },
+              {
+                "area": 350400,
+                "bounds": {
+                  "maxX": 2960,
+                  "maxY": 980,
+                  "minX": 2230,
+                  "minY": 500
+                },
+                "holes": [],
+                "locked": false,
+                "manuallyEdited": false,
+                "mirrored": false,
+                "outer": [
+                  {
+                    "x": 2230,
+                    "y": 500
+                  },
+                  {
+                    "x": 2960,
+                    "y": 500
+                  },
+                  {
+                    "x": 2960,
+                    "y": 980
+                  },
+                  {
+                    "x": 2230,
+                    "y": 980
+                  }
+                ],
+                "partDefinitionId": "steel-panel-730x480",
+                "partInstanceId": "steel-panel-730x480-8",
+                "partName": "Steel panel 730 x 480",
+                "rotationDeg": 0,
+                "sheetInstanceId": "steel-plate-3000x1500-1",
+                "x": 2230,
+                "y": 500
+              },
+              {
+                "area": 350400,
+                "bounds": {
+                  "maxX": 740,
+                  "maxY": 1470,
+                  "minX": 10,
+                  "minY": 990
+                },
+                "holes": [],
+                "locked": false,
+                "manuallyEdited": false,
+                "mirrored": false,
+                "outer": [
+                  {
+                    "x": 10,
+                    "y": 990
+                  },
+                  {
+                    "x": 740,
+                    "y": 990
+                  },
+                  {
+                    "x": 740,
+                    "y": 1470
+                  },
+                  {
+                    "x": 10,
+                    "y": 1470
+                  }
+                ],
+                "partDefinitionId": "steel-panel-730x480",
+                "partInstanceId": "steel-panel-730x480-9",
+                "partName": "Steel panel 730 x 480",
+                "rotationDeg": 0,
+                "sheetInstanceId": "steel-plate-3000x1500-1",
+                "x": 10,
+                "y": 990
+              },
+              {
+                "area": 350400,
+                "bounds": {
+                  "maxX": 1480,
+                  "maxY": 1470,
+                  "minX": 750,
+                  "minY": 990
+                },
+                "holes": [],
+                "locked": false,
+                "manuallyEdited": false,
+                "mirrored": false,
+                "outer": [
+                  {
+                    "x": 750,
+                    "y": 990
+                  },
+                  {
+                    "x": 1480,
+                    "y": 990
+                  },
+                  {
+                    "x": 1480,
+                    "y": 1470
+                  },
+                  {
+                    "x": 750,
+                    "y": 1470
+                  }
+                ],
+                "partDefinitionId": "steel-panel-730x480",
+                "partInstanceId": "steel-panel-730x480-10",
+                "partName": "Steel panel 730 x 480",
+                "rotationDeg": 0,
+                "sheetInstanceId": "steel-plate-3000x1500-1",
+                "x": 750,
+                "y": 990
+              },
+              {
+                "area": 350400,
+                "bounds": {
+                  "maxX": 2220,
+                  "maxY": 1470,
+                  "minX": 1490,
+                  "minY": 990
+                },
+                "holes": [],
+                "locked": false,
+                "manuallyEdited": false,
+                "mirrored": false,
+                "outer": [
+                  {
+                    "x": 1490,
+                    "y": 990
+                  },
+                  {
+                    "x": 2220,
+                    "y": 990
+                  },
+                  {
+                    "x": 2220,
+                    "y": 1470
+                  },
+                  {
+                    "x": 1490,
+                    "y": 1470
+                  }
+                ],
+                "partDefinitionId": "steel-panel-730x480",
+                "partInstanceId": "steel-panel-730x480-11",
+                "partName": "Steel panel 730 x 480",
+                "rotationDeg": 0,
+                "sheetInstanceId": "steel-plate-3000x1500-1",
+                "x": 1490,
+                "y": 990
+              },
+              {
+                "area": 350400,
+                "bounds": {
+                  "maxX": 2960,
+                  "maxY": 1470,
+                  "minX": 2230,
+                  "minY": 990
+                },
+                "holes": [],
+                "locked": false,
+                "manuallyEdited": false,
+                "mirrored": false,
+                "outer": [
+                  {
+                    "x": 2230,
+                    "y": 990
+                  },
+                  {
+                    "x": 2960,
+                    "y": 990
+                  },
+                  {
+                    "x": 2960,
+                    "y": 1470
+                  },
+                  {
+                    "x": 2230,
+                    "y": 1470
+                  }
+                ],
+                "partDefinitionId": "steel-panel-730x480",
+                "partInstanceId": "steel-panel-730x480-12",
+                "partName": "Steel panel 730 x 480",
+                "rotationDeg": 0,
+                "sheetInstanceId": "steel-plate-3000x1500-1",
+                "x": 2230,
+                "y": 990
+              }
+            ],
+            "sheetDefinitionId": "steel-plate-3000x1500",
+            "sheetInstanceId": "steel-plate-3000x1500-1",
+            "sheetName": "S275 plate 3000 x 1500 x 6",
+            "usableArea": 4500000,
+            "utilizationPercent": 93.44,
+            "width": 3000
+          }
+        ],
+        "solver": {
+          "deterministicSeed": 2026072202,
+          "engine": "wasm",
+          "evaluatedCandidates": 590,
+          "invariantErrors": [],
+          "invariantsValid": true,
+          "searchTimeMs": 7.232421875,
+          "status": "completed",
+          "strategiesAttempted": 2
+        },
+        "summary": {
+          "estimatedLeftoverArea": 295200,
+          "placedPartArea": 4204800,
+          "placedParts": 12,
+          "sheetsUsed": 1,
+          "totalKnownCost": 180,
+          "totalParts": 12,
+          "totalSheetArea": 4500000,
+          "unknownCostSheets": 0,
+          "unplacedParts": 0,
+          "utilizationPercent": 93.44
+        },
+        "unplaced": [],
+        "warnings": [
+          "This beta result is a deterministic heuristic, not a proof of globally optimal nesting.",
+          "Part-in-hole placement and machine toolpath generation are not enabled."
+        ]
+      }
+    },
+    {
+      "caseId": "2d-wood-panel-grid",
+      "title": "Wood sheet panel grid",
+      "description": "Twelve cabinet-sized panels are nested on one 2440 by 1220 millimetre sheet with a 5 millimetre tool gap and edge margin.",
+      "difficulty": "medium",
+      "category": "wood",
+      "tags": ["sheet-goods", "part-gap", "edge-margin", "realistic-scale"],
+      "inputFile": "cases/2d-wood-panel-grid.json",
+      "source": "synthetic",
+      "license": "CC-BY-4.0",
+      "provenance": "Created by Technodweep as a realistic-scale synthetic sheet-goods utilization case.",
+      "solverStatus": "completed",
+      "metrics": {
+        "sheetsUsed": 1,
+        "totalParts": 12,
+        "placedParts": 12,
+        "unplacedParts": 0,
+        "totalSheetArea": 2976800,
+        "placedPartArea": 2880000,
+        "estimatedUnusedArea": 96800,
+        "utilizationPercent": 96.748186,
+        "estimatedUnusedAreaPercent": 3.251814
+      },
+      "timing": {
+        "rawSolveTimeMs": [
+          8.0543, 7.691, 7.5814, 7.6168, 7.6321, 7.6373, 8.1201, 7.7839, 7.8053,
+          7.6524, 7.7335, 7.5931, 7.8269, 7.7049, 8.0381, 7.5677, 7.8028, 7.572,
+          7.7623, 7.6454, 7.8898, 7.6042, 7.7306, 7.5973, 7.6737, 7.629, 7.6973,
+          7.562, 7.6186, 7.5688
+        ],
+        "p50SolveTimeMs": 7.6524,
+        "p95SolveTimeMs": 8.0543
+      },
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "areaAccountingValid": true,
+        "solverInvariantsValid": true
+      },
+      "productionResult": {
+        "schemaVersion": 1,
+        "sheets": [
+          {
+            "cost": 95,
+            "estimatedLeftoverArea": 96800,
+            "geometry": {
+              "holes": [],
+              "outer": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 2440,
+                  "y": 0
+                },
+                {
+                  "x": 2440,
+                  "y": 1220
+                },
+                {
+                  "x": 0,
+                  "y": 1220
+                }
+              ]
+            },
+            "height": 1220,
+            "isRemnant": false,
+            "materialGroup": "plywood::birch::18",
+            "placedPartArea": 2880000,
+            "placements": [
+              {
+                "area": 240000,
+                "bounds": {
+                  "maxX": 605,
+                  "maxY": 405,
+                  "minX": 5,
+                  "minY": 5
+                },
+                "holes": [],
+                "locked": false,
+                "manuallyEdited": false,
+                "mirrored": false,
+                "outer": [
+                  {
+                    "x": 5,
+                    "y": 5
+                  },
+                  {
+                    "x": 605,
+                    "y": 5
+                  },
+                  {
+                    "x": 605,
+                    "y": 405
+                  },
+                  {
+                    "x": 5,
+                    "y": 405
+                  }
+                ],
+                "partDefinitionId": "wood-panel-600x400",
+                "partInstanceId": "wood-panel-600x400-1",
+                "partName": "Cabinet panel 600 x 400",
+                "rotationDeg": 0,
+                "sheetInstanceId": "wood-sheet-2440x1220-1",
+                "x": 5,
+                "y": 5
+              },
+              {
+                "area": 240000,
+                "bounds": {
+                  "maxX": 1210,
+                  "maxY": 405,
+                  "minX": 610,
+                  "minY": 5
+                },
+                "holes": [],
+                "locked": false,
+                "manuallyEdited": false,
+                "mirrored": false,
+                "outer": [
+                  {
+                    "x": 610,
+                    "y": 5
+                  },
+                  {
+                    "x": 1210,
+                    "y": 5
+                  },
+                  {
+                    "x": 1210,
+                    "y": 405
+                  },
+                  {
+                    "x": 610,
+                    "y": 405
+                  }
+                ],
+                "partDefinitionId": "wood-panel-600x400",
+                "partInstanceId": "wood-panel-600x400-2",
+                "partName": "Cabinet panel 600 x 400",
+                "rotationDeg": 0,
+                "sheetInstanceId": "wood-sheet-2440x1220-1",
+                "x": 610,
+                "y": 5
+              },
+              {
+                "area": 240000,
+                "bounds": {
+                  "maxX": 1815,
+                  "maxY": 405,
+                  "minX": 1215,
+                  "minY": 5
+                },
+                "holes": [],
+                "locked": false,
+                "manuallyEdited": false,
+                "mirrored": false,
+                "outer": [
+                  {
+                    "x": 1215,
+                    "y": 5
+                  },
+                  {
+                    "x": 1815,
+                    "y": 5
+                  },
+                  {
+                    "x": 1815,
+                    "y": 405
+                  },
+                  {
+                    "x": 1215,
+                    "y": 405
+                  }
+                ],
+                "partDefinitionId": "wood-panel-600x400",
+                "partInstanceId": "wood-panel-600x400-3",
+                "partName": "Cabinet panel 600 x 400",
+                "rotationDeg": 0,
+                "sheetInstanceId": "wood-sheet-2440x1220-1",
+                "x": 1215,
+                "y": 5
+              },
+              {
+                "area": 240000,
+                "bounds": {
+                  "maxX": 2420,
+                  "maxY": 405,
+                  "minX": 1820,
+                  "minY": 5
+                },
+                "holes": [],
+                "locked": false,
+                "manuallyEdited": false,
+                "mirrored": false,
+                "outer": [
+                  {
+                    "x": 1820,
+                    "y": 5
+                  },
+                  {
+                    "x": 2420,
+                    "y": 5
+                  },
+                  {
+                    "x": 2420,
+                    "y": 405
+                  },
+                  {
+                    "x": 1820,
+                    "y": 405
+                  }
+                ],
+                "partDefinitionId": "wood-panel-600x400",
+                "partInstanceId": "wood-panel-600x400-4",
+                "partName": "Cabinet panel 600 x 400",
+                "rotationDeg": 0,
+                "sheetInstanceId": "wood-sheet-2440x1220-1",
+                "x": 1820,
+                "y": 5
+              },
+              {
+                "area": 240000,
+                "bounds": {
+                  "maxX": 605,
+                  "maxY": 810,
+                  "minX": 5,
+                  "minY": 410
+                },
+                "holes": [],
+                "locked": false,
+                "manuallyEdited": false,
+                "mirrored": false,
+                "outer": [
+                  {
+                    "x": 5,
+                    "y": 410
+                  },
+                  {
+                    "x": 605,
+                    "y": 410
+                  },
+                  {
+                    "x": 605,
+                    "y": 810
+                  },
+                  {
+                    "x": 5,
+                    "y": 810
+                  }
+                ],
+                "partDefinitionId": "wood-panel-600x400",
+                "partInstanceId": "wood-panel-600x400-5",
+                "partName": "Cabinet panel 600 x 400",
+                "rotationDeg": 0,
+                "sheetInstanceId": "wood-sheet-2440x1220-1",
+                "x": 5,
+                "y": 410
+              },
+              {
+                "area": 240000,
+                "bounds": {
+                  "maxX": 1210,
+                  "maxY": 810,
+                  "minX": 610,
+                  "minY": 410
+                },
+                "holes": [],
+                "locked": false,
+                "manuallyEdited": false,
+                "mirrored": false,
+                "outer": [
+                  {
+                    "x": 610,
+                    "y": 410
+                  },
+                  {
+                    "x": 1210,
+                    "y": 410
+                  },
+                  {
+                    "x": 1210,
+                    "y": 810
+                  },
+                  {
+                    "x": 610,
+                    "y": 810
+                  }
+                ],
+                "partDefinitionId": "wood-panel-600x400",
+                "partInstanceId": "wood-panel-600x400-6",
+                "partName": "Cabinet panel 600 x 400",
+                "rotationDeg": 0,
+                "sheetInstanceId": "wood-sheet-2440x1220-1",
+                "x": 610,
+                "y": 410
+              },
+              {
+                "area": 240000,
+                "bounds": {
+                  "maxX": 1815,
+                  "maxY": 810,
+                  "minX": 1215,
+                  "minY": 410
+                },
+                "holes": [],
+                "locked": false,
+                "manuallyEdited": false,
+                "mirrored": false,
+                "outer": [
+                  {
+                    "x": 1215,
+                    "y": 410
+                  },
+                  {
+                    "x": 1815,
+                    "y": 410
+                  },
+                  {
+                    "x": 1815,
+                    "y": 810
+                  },
+                  {
+                    "x": 1215,
+                    "y": 810
+                  }
+                ],
+                "partDefinitionId": "wood-panel-600x400",
+                "partInstanceId": "wood-panel-600x400-7",
+                "partName": "Cabinet panel 600 x 400",
+                "rotationDeg": 0,
+                "sheetInstanceId": "wood-sheet-2440x1220-1",
+                "x": 1215,
+                "y": 410
+              },
+              {
+                "area": 240000,
+                "bounds": {
+                  "maxX": 2420,
+                  "maxY": 810,
+                  "minX": 1820,
+                  "minY": 410
+                },
+                "holes": [],
+                "locked": false,
+                "manuallyEdited": false,
+                "mirrored": false,
+                "outer": [
+                  {
+                    "x": 1820,
+                    "y": 410
+                  },
+                  {
+                    "x": 2420,
+                    "y": 410
+                  },
+                  {
+                    "x": 2420,
+                    "y": 810
+                  },
+                  {
+                    "x": 1820,
+                    "y": 810
+                  }
+                ],
+                "partDefinitionId": "wood-panel-600x400",
+                "partInstanceId": "wood-panel-600x400-8",
+                "partName": "Cabinet panel 600 x 400",
+                "rotationDeg": 0,
+                "sheetInstanceId": "wood-sheet-2440x1220-1",
+                "x": 1820,
+                "y": 410
+              },
+              {
+                "area": 240000,
+                "bounds": {
+                  "maxX": 605,
+                  "maxY": 1215,
+                  "minX": 5,
+                  "minY": 815
+                },
+                "holes": [],
+                "locked": false,
+                "manuallyEdited": false,
+                "mirrored": false,
+                "outer": [
+                  {
+                    "x": 5,
+                    "y": 815
+                  },
+                  {
+                    "x": 605,
+                    "y": 815
+                  },
+                  {
+                    "x": 605,
+                    "y": 1215
+                  },
+                  {
+                    "x": 5,
+                    "y": 1215
+                  }
+                ],
+                "partDefinitionId": "wood-panel-600x400",
+                "partInstanceId": "wood-panel-600x400-9",
+                "partName": "Cabinet panel 600 x 400",
+                "rotationDeg": 0,
+                "sheetInstanceId": "wood-sheet-2440x1220-1",
+                "x": 5,
+                "y": 815
+              },
+              {
+                "area": 240000,
+                "bounds": {
+                  "maxX": 1210,
+                  "maxY": 1215,
+                  "minX": 610,
+                  "minY": 815
+                },
+                "holes": [],
+                "locked": false,
+                "manuallyEdited": false,
+                "mirrored": false,
+                "outer": [
+                  {
+                    "x": 610,
+                    "y": 815
+                  },
+                  {
+                    "x": 1210,
+                    "y": 815
+                  },
+                  {
+                    "x": 1210,
+                    "y": 1215
+                  },
+                  {
+                    "x": 610,
+                    "y": 1215
+                  }
+                ],
+                "partDefinitionId": "wood-panel-600x400",
+                "partInstanceId": "wood-panel-600x400-10",
+                "partName": "Cabinet panel 600 x 400",
+                "rotationDeg": 0,
+                "sheetInstanceId": "wood-sheet-2440x1220-1",
+                "x": 610,
+                "y": 815
+              },
+              {
+                "area": 240000,
+                "bounds": {
+                  "maxX": 1815,
+                  "maxY": 1215,
+                  "minX": 1215,
+                  "minY": 815
+                },
+                "holes": [],
+                "locked": false,
+                "manuallyEdited": false,
+                "mirrored": false,
+                "outer": [
+                  {
+                    "x": 1215,
+                    "y": 815
+                  },
+                  {
+                    "x": 1815,
+                    "y": 815
+                  },
+                  {
+                    "x": 1815,
+                    "y": 1215
+                  },
+                  {
+                    "x": 1215,
+                    "y": 1215
+                  }
+                ],
+                "partDefinitionId": "wood-panel-600x400",
+                "partInstanceId": "wood-panel-600x400-11",
+                "partName": "Cabinet panel 600 x 400",
+                "rotationDeg": 0,
+                "sheetInstanceId": "wood-sheet-2440x1220-1",
+                "x": 1215,
+                "y": 815
+              },
+              {
+                "area": 240000,
+                "bounds": {
+                  "maxX": 2420,
+                  "maxY": 1215,
+                  "minX": 1820,
+                  "minY": 815
+                },
+                "holes": [],
+                "locked": false,
+                "manuallyEdited": false,
+                "mirrored": false,
+                "outer": [
+                  {
+                    "x": 1820,
+                    "y": 815
+                  },
+                  {
+                    "x": 2420,
+                    "y": 815
+                  },
+                  {
+                    "x": 2420,
+                    "y": 1215
+                  },
+                  {
+                    "x": 1820,
+                    "y": 1215
+                  }
+                ],
+                "partDefinitionId": "wood-panel-600x400",
+                "partInstanceId": "wood-panel-600x400-12",
+                "partName": "Cabinet panel 600 x 400",
+                "rotationDeg": 0,
+                "sheetInstanceId": "wood-sheet-2440x1220-1",
+                "x": 1820,
+                "y": 815
+              }
+            ],
+            "sheetDefinitionId": "wood-sheet-2440x1220",
+            "sheetInstanceId": "wood-sheet-2440x1220-1",
+            "sheetName": "Birch plywood 2440 x 1220 x 18",
+            "usableArea": 2976800,
+            "utilizationPercent": 96.74818597151304,
+            "width": 2440
+          }
+        ],
+        "solver": {
+          "deterministicSeed": 2026072203,
+          "engine": "wasm",
+          "evaluatedCandidates": 583,
+          "invariantErrors": [],
+          "invariantsValid": true,
+          "searchTimeMs": 7.445556640625,
+          "status": "completed",
+          "strategiesAttempted": 2
+        },
+        "summary": {
+          "estimatedLeftoverArea": 96800,
+          "placedPartArea": 2880000,
+          "placedParts": 12,
+          "sheetsUsed": 1,
+          "totalKnownCost": 95,
+          "totalParts": 12,
+          "totalSheetArea": 2976800,
+          "unknownCostSheets": 0,
+          "unplacedParts": 0,
+          "utilizationPercent": 96.74818597151304
+        },
+        "unplaced": [],
+        "warnings": [
+          "This beta result is a deterministic heuristic, not a proof of globally optimal nesting.",
+          "Part-in-hole placement and machine toolpath generation are not enabled."
+        ]
+      }
+    },
+    {
+      "caseId": "2d-irregular-remnant-with-void",
+      "title": "Irregular remnant with a void",
+      "description": "Four square tiles must fit inside a concave L-shaped reusable remnant while avoiding an internal stock void and preserving edge margin.",
+      "difficulty": "medium",
+      "category": "irregular-remnant",
+      "tags": ["concave-stock", "stock-void", "reusable-remnant"],
+      "inputFile": "cases/2d-irregular-remnant-with-void.json",
+      "source": "synthetic",
+      "license": "CC-BY-4.0",
+      "provenance": "Created by Technodweep to validate true polygon area, concave stock, void avoidance and remnant use.",
+      "solverStatus": "completed",
+      "metrics": {
+        "sheetsUsed": 1,
+        "totalParts": 4,
+        "placedParts": 4,
+        "unplacedParts": 0,
+        "totalSheetArea": 6300,
+        "placedPartArea": 1600,
+        "estimatedUnusedArea": 4700,
+        "utilizationPercent": 25.396825,
+        "estimatedUnusedAreaPercent": 74.603175
+      },
+      "timing": {
+        "rawSolveTimeMs": [
+          7.9066, 7.9437, 7.8511, 7.9013, 7.7933, 7.8412, 7.8605, 7.8619,
+          8.0961, 8.1894, 8.9197, 8.1669, 8.4312, 7.9992, 8.015, 7.8073, 7.9323,
+          7.7823, 7.8306, 7.7814, 7.909, 7.8162, 7.8634, 7.7928, 7.8992, 7.7833,
+          7.9924, 7.8008, 7.9343, 7.8191
+        ],
+        "p50SolveTimeMs": 7.8634,
+        "p95SolveTimeMs": 8.4312
+      },
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "areaAccountingValid": true,
+        "solverInvariantsValid": true
+      },
+      "productionResult": {
+        "schemaVersion": 1,
+        "sheets": [
+          {
+            "cost": 0,
+            "estimatedLeftoverArea": 4700,
+            "geometry": {
+              "holes": [
+                [
+                  {
+                    "x": 10,
+                    "y": 10
+                  },
+                  {
+                    "x": 20,
+                    "y": 10
+                  },
+                  {
+                    "x": 20,
+                    "y": 20
+                  },
+                  {
+                    "x": 10,
+                    "y": 20
+                  }
+                ]
+              ],
+              "outer": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 100,
+                  "y": 0
+                },
+                {
+                  "x": 100,
+                  "y": 40
+                },
+                {
+                  "x": 40,
+                  "y": 40
+                },
+                {
+                  "x": 40,
+                  "y": 100
+                },
+                {
+                  "x": 0,
+                  "y": 100
+                }
+              ]
+            },
+            "height": 100,
+            "isRemnant": true,
+            "materialGroup": "steel::s275::6",
+            "placedPartArea": 1600,
+            "placements": [
+              {
+                "area": 400,
+                "bounds": {
+                  "maxX": 99,
+                  "maxY": 21,
+                  "minX": 79,
+                  "minY": 1
+                },
+                "holes": [],
+                "locked": false,
+                "manuallyEdited": false,
+                "mirrored": false,
+                "outer": [
+                  {
+                    "x": 79,
+                    "y": 1
+                  },
+                  {
+                    "x": 99,
+                    "y": 1
+                  },
+                  {
+                    "x": 99,
+                    "y": 21
+                  },
+                  {
+                    "x": 79,
+                    "y": 21
+                  }
+                ],
+                "partDefinitionId": "tile",
+                "partInstanceId": "tile-1",
+                "partName": "Tile",
+                "rotationDeg": 0,
+                "sheetInstanceId": "l-remnant-1",
+                "x": 79,
+                "y": 1
+              },
+              {
+                "area": 400,
+                "bounds": {
+                  "maxX": 77,
+                  "maxY": 21,
+                  "minX": 57,
+                  "minY": 1
+                },
+                "holes": [],
+                "locked": false,
+                "manuallyEdited": false,
+                "mirrored": false,
+                "outer": [
+                  {
+                    "x": 57,
+                    "y": 1
+                  },
+                  {
+                    "x": 77,
+                    "y": 1
+                  },
+                  {
+                    "x": 77,
+                    "y": 21
+                  },
+                  {
+                    "x": 57,
+                    "y": 21
+                  }
+                ],
+                "partDefinitionId": "tile",
+                "partInstanceId": "tile-2",
+                "partName": "Tile",
+                "rotationDeg": 0,
+                "sheetInstanceId": "l-remnant-1",
+                "x": 57,
+                "y": 1
+              },
+              {
+                "area": 400,
+                "bounds": {
+                  "maxX": 55,
+                  "maxY": 21,
+                  "minX": 35,
+                  "minY": 1
+                },
+                "holes": [],
+                "locked": false,
+                "manuallyEdited": false,
+                "mirrored": false,
+                "outer": [
+                  {
+                    "x": 35,
+                    "y": 1
+                  },
+                  {
+                    "x": 55,
+                    "y": 1
+                  },
+                  {
+                    "x": 55,
+                    "y": 21
+                  },
+                  {
+                    "x": 35,
+                    "y": 21
+                  }
+                ],
+                "partDefinitionId": "tile",
+                "partInstanceId": "tile-3",
+                "partName": "Tile",
+                "rotationDeg": 0,
+                "sheetInstanceId": "l-remnant-1",
+                "x": 35,
+                "y": 1
+              },
+              {
+                "area": 400,
+                "bounds": {
+                  "maxX": 21,
+                  "maxY": 43,
+                  "minX": 1,
+                  "minY": 23
+                },
+                "holes": [],
+                "locked": false,
+                "manuallyEdited": false,
+                "mirrored": false,
+                "outer": [
+                  {
+                    "x": 1,
+                    "y": 23
+                  },
+                  {
+                    "x": 21,
+                    "y": 23
+                  },
+                  {
+                    "x": 21,
+                    "y": 43
+                  },
+                  {
+                    "x": 1,
+                    "y": 43
+                  }
+                ],
+                "partDefinitionId": "tile",
+                "partInstanceId": "tile-4",
+                "partName": "Tile",
+                "rotationDeg": 0,
+                "sheetInstanceId": "l-remnant-1",
+                "x": 1,
+                "y": 23
+              }
+            ],
+            "sheetDefinitionId": "l-remnant",
+            "sheetInstanceId": "l-remnant-1",
+            "sheetName": "L remnant",
+            "usableArea": 6300,
+            "utilizationPercent": 25.396825396825395,
+            "width": 100
+          }
+        ],
+        "solver": {
+          "deterministicSeed": 2026072204,
+          "engine": "wasm",
+          "evaluatedCandidates": 614,
+          "invariantErrors": [],
+          "invariantsValid": true,
+          "searchTimeMs": 7.607666015625,
+          "status": "completed",
+          "strategiesAttempted": 2
+        },
+        "summary": {
+          "estimatedLeftoverArea": 4700,
+          "placedPartArea": 1600,
+          "placedParts": 4,
+          "sheetsUsed": 1,
+          "totalKnownCost": 0,
+          "totalParts": 4,
+          "totalSheetArea": 6300,
+          "unknownCostSheets": 0,
+          "unplacedParts": 0,
+          "utilizationPercent": 25.396825396825395
+        },
+        "unplaced": [],
+        "warnings": [
+          "This beta result is a deterministic heuristic, not a proof of globally optimal nesting.",
+          "Part-in-hole placement and machine toolpath generation are not enabled."
+        ]
+      }
+    },
+    {
+      "caseId": "2d-stock-exhausted",
+      "title": "Finite sheet stock exhausted",
+      "description": "Three large panels compete for one finite sheet that can hold only one, requiring two explicit stock-exhausted results.",
+      "difficulty": "small",
+      "category": "failure-boundary",
+      "tags": ["finite-stock", "unplaced-parts", "feasibility"],
+      "inputFile": "cases/2d-stock-exhausted.json",
+      "source": "synthetic",
+      "license": "CC-BY-4.0",
+      "provenance": "Created by Technodweep as a deterministic 2D feasibility and unplaced-part reporting boundary.",
+      "solverStatus": "completed",
+      "metrics": {
+        "sheetsUsed": 1,
+        "totalParts": 3,
+        "placedParts": 1,
+        "unplacedParts": 2,
+        "totalSheetArea": 10000,
+        "placedPartArea": 3600,
+        "estimatedUnusedArea": 6400,
+        "utilizationPercent": 36,
+        "estimatedUnusedAreaPercent": 64
+      },
+      "timing": {
+        "rawSolveTimeMs": [
+          0.4296, 0.5127, 0.5167, 0.5423, 0.5462, 0.5671, 0.5585, 0.5183, 0.519,
+          0.5171, 0.5194, 0.5158, 0.5176, 0.5143, 0.5174, 0.5137, 0.5161,
+          0.5123, 0.5165, 0.5134, 0.5161, 0.5138, 0.5162, 0.5144, 0.5348,
+          0.5135, 0.5178, 0.5514, 0.5543, 0.5139
+        ],
+        "p50SolveTimeMs": 0.5165,
+        "p95SolveTimeMs": 0.5585
+      },
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "areaAccountingValid": true,
+        "solverInvariantsValid": true
+      },
+      "productionResult": {
+        "schemaVersion": 1,
+        "sheets": [
+          {
+            "cost": 10,
+            "estimatedLeftoverArea": 6400,
+            "geometry": {
+              "holes": [],
+              "outer": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 100,
+                  "y": 0
+                },
+                {
+                  "x": 100,
+                  "y": 100
+                },
+                {
+                  "x": 0,
+                  "y": 100
+                }
+              ]
+            },
+            "height": 100,
+            "isRemnant": false,
+            "materialGroup": "steel::s275::6",
+            "placedPartArea": 3600,
+            "placements": [
+              {
+                "area": 3600,
+                "bounds": {
+                  "maxX": 60,
+                  "maxY": 60,
+                  "minX": 0,
+                  "minY": 0
+                },
+                "holes": [],
+                "locked": false,
+                "manuallyEdited": false,
+                "mirrored": false,
+                "outer": [
+                  {
+                    "x": 0,
+                    "y": 0
+                  },
+                  {
+                    "x": 60,
+                    "y": 0
+                  },
+                  {
+                    "x": 60,
+                    "y": 60
+                  },
+                  {
+                    "x": 0,
+                    "y": 60
+                  }
+                ],
+                "partDefinitionId": "large-panel",
+                "partInstanceId": "large-panel-1",
+                "partName": "Large panel",
+                "rotationDeg": 0,
+                "sheetInstanceId": "single-plate-1",
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "sheetDefinitionId": "single-plate",
+            "sheetInstanceId": "single-plate-1",
+            "sheetName": "Single 100 x 100 plate",
+            "usableArea": 10000,
+            "utilizationPercent": 36,
+            "width": 100
+          }
+        ],
+        "solver": {
+          "deterministicSeed": 2026072205,
+          "engine": "wasm",
+          "evaluatedCandidates": 24,
+          "invariantErrors": [],
+          "invariantsValid": true,
+          "searchTimeMs": 0.25439453125,
+          "status": "completed",
+          "strategiesAttempted": 2
+        },
+        "summary": {
+          "estimatedLeftoverArea": 6400,
+          "placedPartArea": 3600,
+          "placedParts": 1,
+          "sheetsUsed": 1,
+          "totalKnownCost": 10,
+          "totalParts": 3,
+          "totalSheetArea": 10000,
+          "unknownCostSheets": 0,
+          "unplacedParts": 2,
+          "utilizationPercent": 36
+        },
+        "unplaced": [
+          {
+            "message": "Compatible sheet quantity was exhausted before this part could be placed.",
+            "partDefinitionId": "large-panel",
+            "partInstanceId": "large-panel-2",
+            "partName": "Large panel",
+            "reason": "stock_exhausted"
+          },
+          {
+            "message": "Compatible sheet quantity was exhausted before this part could be placed.",
+            "partDefinitionId": "large-panel",
+            "partInstanceId": "large-panel-3",
+            "partName": "Large panel",
+            "reason": "stock_exhausted"
+          }
+        ],
+        "warnings": [
+          "This beta result is a deterministic heuristic, not a proof of globally optimal nesting.",
+          "Part-in-hole placement and machine toolpath generation are not enabled."
+        ]
+      }
+    }
+  ],
+  "generatedAt": "2026-07-22T08:19:02.698Z",
+  "source": {
+    "repository": "git@github.com:sandeepkurien/1dcutoptimizer.git",
+    "commit": "b974023d6c66aa19959dd8d9f2dc1e88fb56cefb",
+    "dirty": false
+  },
+  "datasetSource": {
+    "checkout": "external-checkout",
+    "repository": "git@github.com:technodweep/cutnesting-benchmarks.git",
+    "ref": "v1.1.0",
+    "commit": "403f9c4eaea7757d2ba6106e917d4d7657675c72",
+    "dirty": false,
+    "productMirror": false
+  },
+  "environment": {
+    "executionTarget": "native-rust",
+    "operatingSystem": "win32 10.0.22000",
+    "architecture": "x64",
+    "cpu": "Intel(R) Core(TM) i5-9400F CPU @ 2.90GHz",
+    "logicalCores": 6,
+    "totalMemoryBytes": 34286440448,
+    "freeMemoryBytesAtReportTime": 20976574464,
+    "nodeVersion": "v26.4.0",
+    "rustcVersion": "rustc 1.96.1 (31fca3adb 2026-06-26)",
+    "cargoVersion": "cargo 1.96.1 (356927216 2026-06-26)"
+  },
+  "artifacts": {
+    "manifest": {
+      "path": "datasets/2d/v1/manifest.json",
+      "bytes": 2073,
+      "sha256": "4e6d54ec0510235190e6d0c99adc0723b178bd96eba8cc56432588a7ded33054"
+    },
+    "cases": [
+      {
+        "path": "datasets/2d/v1/cases/2d-exact-square-grid.json",
+        "bytes": 1800,
+        "sha256": "3fa1679686c4089d3f40cf5c775c44fd13a86c73ae0b8248dc6d09abc4d19b73"
+      },
+      {
+        "path": "datasets/2d/v1/cases/2d-steel-plate-grid.json",
+        "bytes": 1822,
+        "sha256": "730ec1858fcd0d8639002409c367b3d49b3627a6a81f7a1b3eb810fc3efbcb75"
+      },
+      {
+        "path": "datasets/2d/v1/cases/2d-wood-panel-grid.json",
+        "bytes": 1826,
+        "sha256": "a574cffc3eb42f427a035157e78948adc13d4694907ceaaf0a6765dd6d0df4b7"
+      },
+      {
+        "path": "datasets/2d/v1/cases/2d-irregular-remnant-with-void.json",
+        "bytes": 2046,
+        "sha256": "26ff9196bfed893627627676cd65f1b79238e04bc9f0a911a031e11a6ca54236"
+      },
+      {
+        "path": "datasets/2d/v1/cases/2d-stock-exhausted.json",
+        "bytes": 1787,
+        "sha256": "da6e8342856133226cad0ca6c6bca1e607497c30a1d016105b7d54f4ce254a70"
+      }
+    ],
+    "schemas": [
+      {
+        "path": "schemas/2d-manifest.schema.json",
+        "bytes": 2236,
+        "sha256": "eeb3bc4f2215d6ed7e29a743946c4075fd77f23316cd3cdffe607cc38c99474d"
+      },
+      {
+        "path": "schemas/2d-case.schema.json",
+        "bytes": 1623,
+        "sha256": "5e5dfadffe824f61c3245ecfb43e5a765efbc9f33e25398a5eb1bacb3cfb79dc"
+      },
+      {
+        "path": "schemas/2d-result.schema.json",
+        "bytes": 2424,
+        "sha256": "2b95191fd5257e96d6a23fd25b3c5e21c0de53f359fa5711d3773f74db7540e5"
+      }
+    ]
+  },
+  "interpretation": {
+    "primaryMetric": "utilizationPercent",
+    "unusedAreaMetric": "estimatedUnusedAreaPercent",
+    "limitation": "Estimated unused area is geometric sheet area minus placed part area. It is not disposable manufacturing waste and does not model kerf, lead-ins, pierces, or toolpath loss."
+  }
+}

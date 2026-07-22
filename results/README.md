@@ -18,3 +18,6 @@ metrics, and independent validation outcome.
 - [1D dataset v1.0.1 — Windows x64 / Intel Core i5-9400F](1d/v1.0.1/README.md)
   contains the complete JSON report, raw timing samples and CSV summary for all
   13 cases.
+- [2D dataset v1.1.0 - Windows x64 / Intel Core i5-9400F](2d/v1.1.0/README.md)
+  contains the complete production layouts, raw timing samples, independent
+  area validation and CSV summary for all five cases.

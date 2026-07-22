@@ -83,6 +83,10 @@ exhaustion. Its primary metric is geometric utilization. "Estimated unused
 area" is not disposable waste because kerf, lead-ins, pierces, and toolpaths are
 outside this benchmark's scope.
 
+The first [2D reference-machine result](results/2d/v1.1.0/README.md) publishes
+complete production layouts, raw timings, independent area accounting, and
+machine provenance for every case.
+
 The current immutable dataset release is
 [v1.1.0](https://github.com/technodweep/cutnesting-benchmarks/releases/tag/v1.1.0).
 This release adds the initial public 2D suite without changing the immutable 1D

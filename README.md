@@ -37,7 +37,7 @@ methodology/    Metric definitions, validation rules, and timing policy
 schemas/        Machine-readable benchmark contracts
 samples/        Synthetic DXF and NC1 parser/review fixtures
 templates/      Import-ready CSV examples for common materials
-results/        Immutable public result snapshots (none published yet)
+results/        Immutable public result snapshots and compact CSV summaries
 docs/           Format and integration notes
 scripts/        Dependency-free repository validation
 ```
@@ -69,9 +69,11 @@ the exact dataset release or commit that it consumes.
 
 ## Result status
 
-No reference-machine result is published yet. Development runs must remain
-clearly labeled as local diagnostics and must not be copied into marketing
-claims. See [results/README.md](results/README.md).
+The first [1D reference-machine result](results/1d/v1.0.1/README.md) is published
+for all 13 cases against dataset tag `v1.0.1`. It includes raw timings, complete
+material accounting, independent validation outcomes, engine and dataset
+commits, and machine metadata. Development runs remain local diagnostics and
+must not be copied into marketing claims.
 
 The current immutable dataset release is
 [v1.0.1](https://github.com/technodweep/cutnesting-benchmarks/releases/tag/v1.0.1).

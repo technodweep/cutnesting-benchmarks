@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFile, readdir, stat } from "node:fs/promises";
 import { extname, join, normalize, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -117,9 +118,117 @@ async function validateTemplates() {
   }
 }
 
+async function validateResults() {
+  const resultDir = join(root, "results", "1d", "v1.0.1");
+  const resultPath = join(
+    resultDir,
+    "reference-windows-x64-i5-9400f.json",
+  );
+  const summaryPath = join(
+    resultDir,
+    "reference-windows-x64-i5-9400f.summary.csv",
+  );
+  const report = await readJson(resultPath);
+  const manifest = await readJson(
+    join(root, "datasets", "1d", "v1", "manifest.json"),
+  );
+  if (!report || !manifest) return;
+
+  check(
+    report.schemaVersion === "cutnesting.benchmark.run.1d.v1",
+    "The published 1D result has the wrong schemaVersion.",
+  );
+  check(report.suiteVersion === manifest.suiteVersion, "Result and suite versions differ.");
+  check(
+    report.methodologyVersion === manifest.methodologyVersion,
+    "Result and methodology versions differ.",
+  );
+  check(report.engine?.executionTarget === "native-rust", "The reference result must declare native-rust.");
+  check(report.timingPolicy?.warmupRuns === 3, "The reference result must contain three warmups.");
+  check(report.timingPolicy?.measuredRuns === 30, "The reference result must contain 30 measured runs.");
+  check(report.source?.dirty === false, "The reference engine worktree must be clean.");
+  check(
+    report.source?.commit === "9f3b06fb90b8ff83742caed3bc796da109751896",
+    "The reference engine commit changed unexpectedly.",
+  );
+  check(report.datasetSource?.dirty === false, "The reference dataset worktree must be clean.");
+  check(report.datasetSource?.ref === "v1.0.1", "The reference result must name dataset tag v1.0.1.");
+  check(
+    report.datasetSource?.commit === "10af572d9e680a9079f59772d5f7693315aee7fa",
+    "The reference dataset commit changed unexpectedly.",
+  );
+  check(
+    Array.isArray(report.cases) && report.cases.length === manifest.cases.length,
+    "The reference result must contain every suite case.",
+  );
+
+  const expectedIds = new Set(manifest.cases.map((entry) => entry.id));
+  const resultIds = new Set();
+  for (const result of report.cases ?? []) {
+    resultIds.add(result.caseId);
+    check(expectedIds.has(result.caseId), `Unknown result case: ${result.caseId}`);
+    check(result.validation?.valid === true, `${result.caseId} did not pass independent validation.`);
+    check(result.validation?.errors?.length === 0, `${result.caseId} contains validation errors.`);
+    check(
+      result.timing?.rawSolveTimeMs?.length === report.timingPolicy.measuredRuns,
+      `${result.caseId} has an incomplete timing series.`,
+    );
+    check(
+      result.timing?.rawSolveTimeMs?.every((value) => Number.isFinite(value) && value >= 0),
+      `${result.caseId} contains an invalid timing sample.`,
+    );
+
+    const metric = result.metrics ?? {};
+    const balancedLength =
+      metric.finishedPartLength +
+      metric.kerfLossLength +
+      metric.trimLossLength +
+      metric.reusableRemnantLength +
+      metric.scrapLeftoverLength;
+    check(
+      Math.abs(metric.stockInputLength - balancedLength) <= 0.001,
+      `${result.caseId} does not satisfy the material balance.`,
+    );
+    check(
+      Math.abs(
+        metric.disposableMaterialLength -
+          (metric.kerfLossLength + metric.trimLossLength + metric.scrapLeftoverLength),
+      ) <= 0.001,
+      `${result.caseId} has inconsistent disposable material.`,
+    );
+  }
+  check(resultIds.size === expectedIds.size, "The reference result contains duplicate or missing cases.");
+
+  const artifactGroups = [
+    [report.artifacts?.manifest],
+    report.artifacts?.cases,
+    report.artifacts?.schemas,
+  ];
+  for (const artifact of artifactGroups.flat().filter(Boolean)) {
+    const artifactPath = safeChild(root, artifact.path);
+    check(Boolean(artifactPath), `Result artifact has an unsafe path: ${artifact.path}`);
+    if (!artifactPath) continue;
+    const content = await readFile(artifactPath);
+    const sha256 = createHash("sha256").update(content).digest("hex");
+    check(content.length === artifact.bytes, `Result artifact byte count changed: ${artifact.path}`);
+    check(sha256 === artifact.sha256, `Result artifact hash changed: ${artifact.path}`);
+  }
+
+  const summaryLines = (await readFile(summaryPath, "utf8"))
+    .trim()
+    .split(/\r?\n/u);
+  check(summaryLines.length === manifest.cases.length + 1, "The result summary has the wrong row count.");
+  const summaryIds = new Set(summaryLines.slice(1).map((line) => line.split(",", 1)[0]));
+  check(
+    summaryIds.size === expectedIds.size && [...expectedIds].every((id) => summaryIds.has(id)),
+    "The result summary must contain every suite case exactly once.",
+  );
+}
+
 await validateCases();
 await validateSamples();
 await validateTemplates();
+await validateResults();
 
 if (failures.length > 0) {
   console.error(`Repository validation failed with ${failures.length} issue(s):`);

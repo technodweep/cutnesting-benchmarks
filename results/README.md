@@ -1,7 +1,7 @@
 # Benchmark Results
 
-Immutable public result snapshots will be stored by suite version after a
-reference-machine run from a clean tagged commit.
+Immutable public result snapshots are stored by dataset release after a
+reference-machine run from clean dataset and engine commits.
 
 The CutNesting product repository owns the production-engine runner. During
 development, its `pnpm benchmark:1d` command writes machine-specific reports to
@@ -13,4 +13,8 @@ version, engine version/commit, execution target, reference machine, warmup and
 measurement policy, raw timing samples, complete per-case metrics, aggregate
 metrics, and independent validation outcome.
 
-No result snapshot has been approved or published yet.
+## Published reference runs
+
+- [1D dataset v1.0.1 — Windows x64 / Intel Core i5-9400F](1d/v1.0.1/README.md)
+  contains the complete JSON report, raw timing samples and CSV summary for all
+  13 cases.

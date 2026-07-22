@@ -1,0 +1,4102 @@
+{
+  "schemaVersion": "cutnesting.benchmark.run.1d.v1",
+  "suiteVersion": "1.0.0",
+  "methodologyVersion": "1.0.0",
+  "suiteDescription": "Synthetic one-dimensional cutting cases covering proof, process loss, stock choice, remnant quality, industry workflows, failure boundaries, and scale.",
+  "engine": {
+    "name": "optimizer-wasm",
+    "version": "0.1.0",
+    "executionTarget": "native-rust",
+    "productionEntryPoint": "optimize_cut_plan"
+  },
+  "timingPolicy": {
+    "warmupRuns": 3,
+    "measuredRuns": 30,
+    "boundary": "synchronous production engine call only"
+  },
+  "cases": [
+    {
+      "caseId": "1d-exact-fit",
+      "title": "Small exact-fit proof",
+      "description": "Two equal finished parts exactly consume one stock length without kerf, trim, or leftover material.",
+      "difficulty": "small",
+      "category": "exact",
+      "tags": [
+        "exact-fit",
+        "optimal-proof"
+      ],
+      "inputFile": "cases/1d-exact-fit.json",
+      "source": "synthetic",
+      "license": "CC-BY-4.0",
+      "provenance": "Created by Technodweep as a minimal accounting and optimal-proof fixture.",
+      "solverStatus": "optimal",
+      "metrics": {
+        "stockPiecesUsed": 1,
+        "placedParts": 2,
+        "unplacedParts": 0,
+        "stockInputLength": 1000,
+        "finishedPartLength": 1000,
+        "kerfLossLength": 0,
+        "trimLossLength": 0,
+        "leftoverLength": 0,
+        "reusableRemnantCount": 0,
+        "reusableRemnantLength": 0,
+        "scrapLeftoverCount": 0,
+        "scrapLeftoverLength": 0,
+        "processLossLength": 0,
+        "disposableMaterialLength": 0,
+        "finishedPartYieldPercent": 100,
+        "recoveryAdjustedEfficiencyPercent": 100,
+        "disposableMaterialPercent": 0
+      },
+      "timing": {
+        "rawSolveTimeMs": [
+          0.1645,
+          0.2069,
+          0.203,
+          0.2017,
+          0.201,
+          0.2062,
+          0.2029,
+          0.1999,
+          0.2018,
+          0.1987,
+          0.2014,
+          0.1991,
+          0.2023,
+          0.1996,
+          0.2026,
+          0.1994,
+          0.2021,
+          0.1998,
+          0.2139,
+          0.2004,
+          0.2045,
+          0.2043,
+          0.2025,
+          0.1998,
+          0.2177,
+          0.2092,
+          0.2019,
+          0.2045,
+          0.2007,
+          0.1989
+        ],
+        "p50SolveTimeMs": 0.2018,
+        "p95SolveTimeMs": 0.2139
+      },
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "productionResult": {
+        "summary": {
+          "stockPiecesUsed": 1,
+          "totalCuts": 2,
+          "totalUnplacedCuts": 0,
+          "totalStockLength": 1000,
+          "totalCutLength": 1000,
+          "totalKerfLoss": 0,
+          "totalTrimLoss": 0,
+          "totalWaste": 0,
+          "wastePercent": 0,
+          "reusableOffcutCount": 0,
+          "reusableOffcutLength": 0,
+          "scrapCount": 0,
+          "scrapLength": 0,
+          "wasteBearingStockPieces": 0,
+          "zeroWasteStockPieces": 1,
+          "totalKnownCost": 0,
+          "unknownCostStockPieces": 1,
+          "costedStockPieces": 0
+        },
+        "plans": [
+          {
+            "stockInstanceId": "stock-1000-1",
+            "stockLabel": "1000 mm stock",
+            "stockLength": 1000,
+            "usableLength": 1000,
+            "cuts": [
+              {
+                "sourceCutId": "part-500",
+                "label": "500 mm part",
+                "length": 500
+              },
+              {
+                "sourceCutId": "part-500",
+                "label": "500 mm part",
+                "length": 500
+              }
+            ],
+            "kerfLoss": 0,
+            "trimLoss": 0,
+            "waste": 0,
+            "wasteClass": "none",
+            "stockCost": null
+          }
+        ],
+        "unplacedCuts": [],
+        "warnings": [],
+        "scrapStrategy": "material_only",
+        "solverMode": "optimal",
+        "solverStatus": "optimal",
+        "searchTimeMs": 0,
+        "exploredStates": 0
+      }
+    },
+    {
+      "caseId": "1d-kerf-exact-fit",
+      "title": "Kerf-sensitive exact fit",
+      "description": "Two 499 mm parts plus one 2 mm saw kerf exactly consume a 1000 mm stock length.",
+      "difficulty": "small",
+      "category": "kerf-trim",
+      "tags": [
+        "kerf-sensitive",
+        "exact-fit",
+        "optimal-proof"
+      ],
+      "inputFile": "cases/1d-kerf-exact-fit.json",
+      "source": "synthetic",
+      "license": "CC-BY-4.0",
+      "provenance": "Created by Technodweep to distinguish finished-part yield from leftover length.",
+      "solverStatus": "optimal",
+      "metrics": {
+        "stockPiecesUsed": 1,
+        "placedParts": 2,
+        "unplacedParts": 0,
+        "stockInputLength": 1000,
+        "finishedPartLength": 998,
+        "kerfLossLength": 2,
+        "trimLossLength": 0,
+        "leftoverLength": 0,
+        "reusableRemnantCount": 0,
+        "reusableRemnantLength": 0,
+        "scrapLeftoverCount": 0,
+        "scrapLeftoverLength": 0,
+        "processLossLength": 2,
+        "disposableMaterialLength": 2,
+        "finishedPartYieldPercent": 99.8,
+        "recoveryAdjustedEfficiencyPercent": 99.8,
+        "disposableMaterialPercent": 0.2
+      },
+      "timing": {
+        "rawSolveTimeMs": [
+          0.1707,
+          0.167,
+          0.1635,
+          0.1642,
+          0.1638,
+          0.1628,
+          0.1654,
+          0.1633,
+          0.1636,
+          0.1623,
+          0.1627,
+          0.1623,
+          0.1628,
+          0.163,
+          0.1661,
+          0.1635,
+          0.1637,
+          0.1625,
+          0.1626,
+          0.1624,
+          0.1633,
+          0.1648,
+          0.1643,
+          0.1634,
+          0.1634,
+          0.1631,
+          0.1631,
+          0.1634,
+          0.166,
+          0.164
+        ],
+        "p50SolveTimeMs": 0.1634,
+        "p95SolveTimeMs": 0.167
+      },
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "productionResult": {
+        "summary": {
+          "stockPiecesUsed": 1,
+          "totalCuts": 2,
+          "totalUnplacedCuts": 0,
+          "totalStockLength": 1000,
+          "totalCutLength": 998,
+          "totalKerfLoss": 2,
+          "totalTrimLoss": 0,
+          "totalWaste": 0,
+          "wastePercent": 0.2,
+          "reusableOffcutCount": 0,
+          "reusableOffcutLength": 0,
+          "scrapCount": 0,
+          "scrapLength": 0,
+          "wasteBearingStockPieces": 0,
+          "zeroWasteStockPieces": 1,
+          "totalKnownCost": 0,
+          "unknownCostStockPieces": 1,
+          "costedStockPieces": 0
+        },
+        "plans": [
+          {
+            "stockInstanceId": "stock-1000-1",
+            "stockLabel": "1000 mm stock",
+            "stockLength": 1000,
+            "usableLength": 1000,
+            "cuts": [
+              {
+                "sourceCutId": "part-499",
+                "label": "499 mm part",
+                "length": 499
+              },
+              {
+                "sourceCutId": "part-499",
+                "label": "499 mm part",
+                "length": 499
+              }
+            ],
+            "kerfLoss": 2,
+            "trimLoss": 0,
+            "waste": 0,
+            "wasteClass": "none",
+            "stockCost": null
+          }
+        ],
+        "unplacedCuts": [],
+        "warnings": [],
+        "scrapStrategy": "material_only",
+        "solverMode": "optimal",
+        "solverStatus": "optimal",
+        "searchTimeMs": 0,
+        "exploredStates": 0
+      }
+    },
+    {
+      "caseId": "1d-asymmetric-trim",
+      "title": "Asymmetric trim accounting",
+      "description": "A single bar carries two parts while start trim, end trim, kerf, and leftover are all non-zero.",
+      "difficulty": "small",
+      "category": "kerf-trim",
+      "tags": [
+        "trim",
+        "kerf",
+        "leftover"
+      ],
+      "inputFile": "cases/1d-asymmetric-trim.json",
+      "source": "synthetic",
+      "license": "CC-BY-4.0",
+      "provenance": "Created by Technodweep to exercise the complete per-stock material balance.",
+      "solverStatus": "optimal",
+      "metrics": {
+        "stockPiecesUsed": 1,
+        "placedParts": 2,
+        "unplacedParts": 0,
+        "stockInputLength": 2400,
+        "finishedPartLength": 2000,
+        "kerfLossLength": 3,
+        "trimLossLength": 25,
+        "leftoverLength": 372,
+        "reusableRemnantCount": 1,
+        "reusableRemnantLength": 372,
+        "scrapLeftoverCount": 0,
+        "scrapLeftoverLength": 0,
+        "processLossLength": 28,
+        "disposableMaterialLength": 28,
+        "finishedPartYieldPercent": 83.333333,
+        "recoveryAdjustedEfficiencyPercent": 98.833333,
+        "disposableMaterialPercent": 1.166667
+      },
+      "timing": {
+        "rawSolveTimeMs": [
+          0.1873,
+          0.1627,
+          0.1628,
+          0.1612,
+          0.1614,
+          0.161,
+          0.1611,
+          0.1616,
+          0.1616,
+          0.1614,
+          0.1612,
+          0.1613,
+          0.1613,
+          0.1606,
+          0.1618,
+          0.1608,
+          0.1711,
+          0.1622,
+          0.17,
+          0.1916,
+          0.1635,
+          0.1626,
+          0.1612,
+          0.1612,
+          0.161,
+          0.1854,
+          0.1676,
+          0.1617,
+          0.1618,
+          0.1603
+        ],
+        "p50SolveTimeMs": 0.1616,
+        "p95SolveTimeMs": 0.1873
+      },
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "productionResult": {
+        "summary": {
+          "stockPiecesUsed": 1,
+          "totalCuts": 2,
+          "totalUnplacedCuts": 0,
+          "totalStockLength": 2400,
+          "totalCutLength": 2000,
+          "totalKerfLoss": 3,
+          "totalTrimLoss": 25,
+          "totalWaste": 372,
+          "wastePercent": 16.667,
+          "reusableOffcutCount": 1,
+          "reusableOffcutLength": 372,
+          "scrapCount": 0,
+          "scrapLength": 0,
+          "wasteBearingStockPieces": 1,
+          "zeroWasteStockPieces": 0,
+          "totalKnownCost": 0,
+          "unknownCostStockPieces": 1,
+          "costedStockPieces": 0
+        },
+        "plans": [
+          {
+            "stockInstanceId": "board-2400-1",
+            "stockLabel": "2400 mm board",
+            "stockLength": 2400,
+            "usableLength": 2375,
+            "cuts": [
+              {
+                "sourceCutId": "rail-1000",
+                "label": "1000 mm rail",
+                "length": 1000
+              },
+              {
+                "sourceCutId": "rail-1000",
+                "label": "1000 mm rail",
+                "length": 1000
+              }
+            ],
+            "kerfLoss": 3,
+            "trimLoss": 25,
+            "waste": 372,
+            "wasteClass": "reusable",
+            "stockCost": null
+          }
+        ],
+        "unplacedCuts": [],
+        "warnings": [],
+        "scrapStrategy": "material_only",
+        "solverMode": "optimal",
+        "solverStatus": "optimal",
+        "searchTimeMs": 0,
+        "exploredStates": 0
+      }
+    },
+    {
+      "caseId": "1d-offcut-threshold",
+      "title": "Reusable offcut threshold",
+      "description": "Two stock pieces produce one reusable 50 mm remnant and one 30 mm scrap leftover under a declared threshold.",
+      "difficulty": "small",
+      "category": "remnant-quality",
+      "tags": [
+        "reusable-remnant",
+        "scrap",
+        "threshold"
+      ],
+      "inputFile": "cases/1d-offcut-threshold.json",
+      "source": "synthetic",
+      "license": "CC-BY-4.0",
+      "provenance": "Created by Technodweep to test reusable-remnant and scrap classification.",
+      "solverStatus": "heuristic",
+      "metrics": {
+        "stockPiecesUsed": 2,
+        "placedParts": 2,
+        "unplacedParts": 0,
+        "stockInputLength": 200,
+        "finishedPartLength": 120,
+        "kerfLossLength": 0,
+        "trimLossLength": 0,
+        "leftoverLength": 80,
+        "reusableRemnantCount": 1,
+        "reusableRemnantLength": 50,
+        "scrapLeftoverCount": 1,
+        "scrapLeftoverLength": 30,
+        "processLossLength": 0,
+        "disposableMaterialLength": 30,
+        "finishedPartYieldPercent": 60,
+        "recoveryAdjustedEfficiencyPercent": 85,
+        "disposableMaterialPercent": 15
+      },
+      "timing": {
+        "rawSolveTimeMs": [
+          0.1861,
+          0.19,
+          0.1915,
+          0.1884,
+          0.191,
+          0.1843,
+          0.1852,
+          0.1854,
+          0.1876,
+          0.1861,
+          0.1859,
+          0.1838,
+          0.1878,
+          0.1835,
+          0.1835,
+          0.1854,
+          0.1899,
+          0.1837,
+          0.1853,
+          0.1834,
+          0.1928,
+          0.1824,
+          0.1839,
+          0.1847,
+          0.1889,
+          0.1833,
+          0.1853,
+          0.1832,
+          0.1878,
+          0.1826
+        ],
+        "p50SolveTimeMs": 0.1853,
+        "p95SolveTimeMs": 0.1915
+      },
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "productionResult": {
+        "summary": {
+          "stockPiecesUsed": 2,
+          "totalCuts": 2,
+          "totalUnplacedCuts": 0,
+          "totalStockLength": 200,
+          "totalCutLength": 120,
+          "totalKerfLoss": 0,
+          "totalTrimLoss": 0,
+          "totalWaste": 80,
+          "wastePercent": 40,
+          "reusableOffcutCount": 1,
+          "reusableOffcutLength": 50,
+          "scrapCount": 1,
+          "scrapLength": 30,
+          "wasteBearingStockPieces": 2,
+          "zeroWasteStockPieces": 0,
+          "totalKnownCost": 0,
+          "unknownCostStockPieces": 2,
+          "costedStockPieces": 0
+        },
+        "plans": [
+          {
+            "stockInstanceId": "stock-100-1",
+            "stockLabel": "100 mm stock",
+            "stockLength": 100,
+            "usableLength": 100,
+            "cuts": [
+              {
+                "sourceCutId": "part-70",
+                "label": "70 mm part",
+                "length": 70
+              }
+            ],
+            "kerfLoss": 0,
+            "trimLoss": 0,
+            "waste": 30,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-100-2",
+            "stockLabel": "100 mm stock",
+            "stockLength": 100,
+            "usableLength": 100,
+            "cuts": [
+              {
+                "sourceCutId": "part-50",
+                "label": "50 mm part",
+                "length": 50
+              }
+            ],
+            "kerfLoss": 0,
+            "trimLoss": 0,
+            "waste": 50,
+            "wasteClass": "reusable",
+            "stockCost": null
+          }
+        ],
+        "unplacedCuts": [],
+        "warnings": [],
+        "scrapStrategy": "material_only",
+        "solverMode": "fast",
+        "solverStatus": "heuristic",
+        "searchTimeMs": 0,
+        "exploredStates": 0
+      }
+    },
+    {
+      "caseId": "1d-wood-furniture",
+      "title": "Furniture board cut list",
+      "description": "A realistic furniture batch uses standard 2400 mm boards with saw kerf, end cleanup, labels, and reusable remnants.",
+      "difficulty": "medium",
+      "category": "wood",
+      "tags": [
+        "wood",
+        "furniture",
+        "saw-kerf",
+        "remnant"
+      ],
+      "inputFile": "cases/1d-wood-furniture.json",
+      "source": "synthetic",
+      "license": "CC-BY-4.0",
+      "provenance": "Derived from the public CutNesting wood sample and expanded with production constraints.",
+      "solverStatus": "heuristic",
+      "metrics": {
+        "stockPiecesUsed": 6,
+        "placedParts": 22,
+        "unplacedParts": 0,
+        "stockInputLength": 14400,
+        "finishedPartLength": 11580,
+        "kerfLossLength": 48,
+        "trimLossLength": 60,
+        "leftoverLength": 2712,
+        "reusableRemnantCount": 1,
+        "reusableRemnantLength": 2090,
+        "scrapLeftoverCount": 5,
+        "scrapLeftoverLength": 622,
+        "processLossLength": 108,
+        "disposableMaterialLength": 730,
+        "finishedPartYieldPercent": 80.416667,
+        "recoveryAdjustedEfficiencyPercent": 94.930556,
+        "disposableMaterialPercent": 5.069444
+      },
+      "timing": {
+        "rawSolveTimeMs": [
+          0.7965,
+          0.8034,
+          0.7814,
+          0.8762,
+          0.8952,
+          0.8477,
+          0.8681,
+          0.8332,
+          0.8562,
+          0.8343,
+          0.8465,
+          0.8322,
+          0.86,
+          0.8732,
+          0.8607,
+          0.8388,
+          0.8574,
+          0.8433,
+          1.0396,
+          0.8497,
+          0.8473,
+          0.8401,
+          0.8587,
+          0.8389,
+          0.8546,
+          0.8359,
+          0.8524,
+          0.8357,
+          0.9024,
+          0.8397
+        ],
+        "p50SolveTimeMs": 0.8473,
+        "p95SolveTimeMs": 0.9024
+      },
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "productionResult": {
+        "summary": {
+          "stockPiecesUsed": 6,
+          "totalCuts": 22,
+          "totalUnplacedCuts": 0,
+          "totalStockLength": 14400,
+          "totalCutLength": 11580,
+          "totalKerfLoss": 48,
+          "totalTrimLoss": 60,
+          "totalWaste": 2712,
+          "wastePercent": 19.583,
+          "reusableOffcutCount": 1,
+          "reusableOffcutLength": 2090,
+          "scrapCount": 5,
+          "scrapLength": 622,
+          "wasteBearingStockPieces": 6,
+          "zeroWasteStockPieces": 0,
+          "totalKnownCost": 108,
+          "unknownCostStockPieces": 0,
+          "costedStockPieces": 6
+        },
+        "plans": [
+          {
+            "stockInstanceId": "board-2400-1",
+            "stockLabel": "2400 mm furniture board",
+            "stockLength": 2400,
+            "usableLength": 2390,
+            "cuts": [
+              {
+                "sourceCutId": "shelf",
+                "label": "Shelf",
+                "length": 900
+              },
+              {
+                "sourceCutId": "shelf",
+                "label": "Shelf",
+                "length": 900
+              },
+              {
+                "sourceCutId": "support",
+                "label": "Support",
+                "length": 450
+              }
+            ],
+            "kerfLoss": 6,
+            "trimLoss": 10,
+            "waste": 134,
+            "wasteClass": "scrap",
+            "stockCost": 18
+          },
+          {
+            "stockInstanceId": "board-2400-2",
+            "stockLabel": "2400 mm furniture board",
+            "stockLength": 2400,
+            "usableLength": 2390,
+            "cuts": [
+              {
+                "sourceCutId": "shelf",
+                "label": "Shelf",
+                "length": 900
+              },
+              {
+                "sourceCutId": "shelf",
+                "label": "Shelf",
+                "length": 900
+              },
+              {
+                "sourceCutId": "support",
+                "label": "Support",
+                "length": 450
+              }
+            ],
+            "kerfLoss": 6,
+            "trimLoss": 10,
+            "waste": 134,
+            "wasteClass": "scrap",
+            "stockCost": 18
+          },
+          {
+            "stockInstanceId": "board-2400-3",
+            "stockLabel": "2400 mm furniture board",
+            "stockLength": 2400,
+            "usableLength": 2390,
+            "cuts": [
+              {
+                "sourceCutId": "side-rail",
+                "label": "Side rail",
+                "length": 720
+              },
+              {
+                "sourceCutId": "side-rail",
+                "label": "Side rail",
+                "length": 720
+              },
+              {
+                "sourceCutId": "side-rail",
+                "label": "Side rail",
+                "length": 720
+              }
+            ],
+            "kerfLoss": 6,
+            "trimLoss": 10,
+            "waste": 224,
+            "wasteClass": "scrap",
+            "stockCost": 18
+          },
+          {
+            "stockInstanceId": "board-2400-4",
+            "stockLabel": "2400 mm furniture board",
+            "stockLength": 2400,
+            "usableLength": 2390,
+            "cuts": [
+              {
+                "sourceCutId": "side-rail",
+                "label": "Side rail",
+                "length": 720
+              },
+              {
+                "sourceCutId": "support",
+                "label": "Support",
+                "length": 450
+              },
+              {
+                "sourceCutId": "support",
+                "label": "Support",
+                "length": 450
+              },
+              {
+                "sourceCutId": "support",
+                "label": "Support",
+                "length": 450
+              },
+              {
+                "sourceCutId": "cleat",
+                "label": "Cleat",
+                "length": 300
+              }
+            ],
+            "kerfLoss": 12,
+            "trimLoss": 10,
+            "waste": 8,
+            "wasteClass": "scrap",
+            "stockCost": 18
+          },
+          {
+            "stockInstanceId": "board-2400-5",
+            "stockLabel": "2400 mm furniture board",
+            "stockLength": 2400,
+            "usableLength": 2390,
+            "cuts": [
+              {
+                "sourceCutId": "support",
+                "label": "Support",
+                "length": 450
+              },
+              {
+                "sourceCutId": "cleat",
+                "label": "Cleat",
+                "length": 300
+              },
+              {
+                "sourceCutId": "cleat",
+                "label": "Cleat",
+                "length": 300
+              },
+              {
+                "sourceCutId": "cleat",
+                "label": "Cleat",
+                "length": 300
+              },
+              {
+                "sourceCutId": "cleat",
+                "label": "Cleat",
+                "length": 300
+              },
+              {
+                "sourceCutId": "cleat",
+                "label": "Cleat",
+                "length": 300
+              },
+              {
+                "sourceCutId": "cleat",
+                "label": "Cleat",
+                "length": 300
+              }
+            ],
+            "kerfLoss": 18,
+            "trimLoss": 10,
+            "waste": 122,
+            "wasteClass": "scrap",
+            "stockCost": 18
+          },
+          {
+            "stockInstanceId": "board-2400-6",
+            "stockLabel": "2400 mm furniture board",
+            "stockLength": 2400,
+            "usableLength": 2390,
+            "cuts": [
+              {
+                "sourceCutId": "cleat",
+                "label": "Cleat",
+                "length": 300
+              }
+            ],
+            "kerfLoss": 0,
+            "trimLoss": 10,
+            "waste": 2090,
+            "wasteClass": "reusable",
+            "stockCost": 18
+          }
+        ],
+        "unplacedCuts": [],
+        "warnings": [],
+        "scrapStrategy": "concentrate_offcuts",
+        "solverMode": "fast",
+        "solverStatus": "heuristic",
+        "searchTimeMs": 0,
+        "exploredStates": 0
+      }
+    },
+    {
+      "caseId": "1d-steel-fabrication",
+      "title": "Steel fabrication mixed stock",
+      "description": "A fabrication batch selects between finite 6 m and 12 m steel stock while accounting for abrasive-cut kerf.",
+      "difficulty": "medium",
+      "category": "steel",
+      "tags": [
+        "steel",
+        "mixed-stock",
+        "optimal-proof"
+      ],
+      "inputFile": "cases/1d-steel-fabrication.json",
+      "source": "synthetic",
+      "license": "CC-BY-4.0",
+      "provenance": "Derived from the tested public CutNesting steel example and lower-bound proof fixture.",
+      "solverStatus": "optimal",
+      "metrics": {
+        "stockPiecesUsed": 3,
+        "placedParts": 40,
+        "unplacedParts": 0,
+        "stockInputLength": 36000,
+        "finishedPartLength": 30020,
+        "kerfLossLength": 111,
+        "trimLossLength": 0,
+        "leftoverLength": 5869,
+        "reusableRemnantCount": 1,
+        "reusableRemnantLength": 5312,
+        "scrapLeftoverCount": 2,
+        "scrapLeftoverLength": 557,
+        "processLossLength": 111,
+        "disposableMaterialLength": 668,
+        "finishedPartYieldPercent": 83.388889,
+        "recoveryAdjustedEfficiencyPercent": 98.144444,
+        "disposableMaterialPercent": 1.855556
+      },
+      "timing": {
+        "rawSolveTimeMs": [
+          1.1751,
+          1.1806,
+          1.2567,
+          1.2225,
+          1.2061,
+          1.192,
+          1.2001,
+          1.1838,
+          1.2019,
+          1.5041,
+          1.2162,
+          1.1858,
+          1.1994,
+          1.1966,
+          1.2118,
+          1.2023,
+          1.1848,
+          1.188,
+          1.2,
+          1.1968,
+          1.2277,
+          1.1993,
+          1.1878,
+          1.2042,
+          1.2715,
+          1.196,
+          1.1969,
+          1.1954,
+          1.1835,
+          1.2028
+        ],
+        "p50SolveTimeMs": 1.1993,
+        "p95SolveTimeMs": 1.2715
+      },
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "productionResult": {
+        "summary": {
+          "stockPiecesUsed": 3,
+          "totalCuts": 40,
+          "totalUnplacedCuts": 0,
+          "totalStockLength": 36000,
+          "totalCutLength": 30020,
+          "totalKerfLoss": 111,
+          "totalTrimLoss": 0,
+          "totalWaste": 5869,
+          "wastePercent": 16.611,
+          "reusableOffcutCount": 1,
+          "reusableOffcutLength": 5312,
+          "scrapCount": 2,
+          "scrapLength": 557,
+          "wasteBearingStockPieces": 3,
+          "zeroWasteStockPieces": 0,
+          "totalKnownCost": 0,
+          "unknownCostStockPieces": 3,
+          "costedStockPieces": 0
+        },
+        "plans": [
+          {
+            "stockInstanceId": "steel-12000-1",
+            "stockLabel": "12 m steel length",
+            "stockLength": 12000,
+            "usableLength": 12000,
+            "cuts": [
+              {
+                "sourceCutId": "frame-a",
+                "label": "Frame member A",
+                "length": 1450
+              },
+              {
+                "sourceCutId": "frame-a",
+                "label": "Frame member A",
+                "length": 1450
+              },
+              {
+                "sourceCutId": "frame-a",
+                "label": "Frame member A",
+                "length": 1450
+              },
+              {
+                "sourceCutId": "frame-a",
+                "label": "Frame member A",
+                "length": 1450
+              },
+              {
+                "sourceCutId": "frame-a",
+                "label": "Frame member A",
+                "length": 1450
+              },
+              {
+                "sourceCutId": "frame-a",
+                "label": "Frame member A",
+                "length": 1450
+              },
+              {
+                "sourceCutId": "frame-b",
+                "label": "Frame member B",
+                "length": 1220
+              },
+              {
+                "sourceCutId": "frame-b",
+                "label": "Frame member B",
+                "length": 1220
+              },
+              {
+                "sourceCutId": "short-support",
+                "label": "Short support",
+                "length": 560
+              }
+            ],
+            "kerfLoss": 24,
+            "trimLoss": 0,
+            "waste": 276,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "steel-12000-2",
+            "stockLabel": "12 m steel length",
+            "stockLength": 12000,
+            "usableLength": 12000,
+            "cuts": [
+              {
+                "sourceCutId": "frame-b",
+                "label": "Frame member B",
+                "length": 1220
+              },
+              {
+                "sourceCutId": "frame-b",
+                "label": "Frame member B",
+                "length": 1220
+              },
+              {
+                "sourceCutId": "brace",
+                "label": "Brace",
+                "length": 875
+              },
+              {
+                "sourceCutId": "brace",
+                "label": "Brace",
+                "length": 875
+              },
+              {
+                "sourceCutId": "brace",
+                "label": "Brace",
+                "length": 875
+              },
+              {
+                "sourceCutId": "brace",
+                "label": "Brace",
+                "length": 875
+              },
+              {
+                "sourceCutId": "brace",
+                "label": "Brace",
+                "length": 875
+              },
+              {
+                "sourceCutId": "brace",
+                "label": "Brace",
+                "length": 875
+              },
+              {
+                "sourceCutId": "brace",
+                "label": "Brace",
+                "length": 875
+              },
+              {
+                "sourceCutId": "brace",
+                "label": "Brace",
+                "length": 875
+              },
+              {
+                "sourceCutId": "short-support",
+                "label": "Short support",
+                "length": 560
+              },
+              {
+                "sourceCutId": "short-support",
+                "label": "Short support",
+                "length": 560
+              },
+              {
+                "sourceCutId": "short-support",
+                "label": "Short support",
+                "length": 560
+              },
+              {
+                "sourceCutId": "short-support",
+                "label": "Short support",
+                "length": 560
+              }
+            ],
+            "kerfLoss": 39,
+            "trimLoss": 0,
+            "waste": 281,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "steel-12000-3",
+            "stockLabel": "12 m steel length",
+            "stockLength": 12000,
+            "usableLength": 12000,
+            "cuts": [
+              {
+                "sourceCutId": "short-support",
+                "label": "Short support",
+                "length": 560
+              },
+              {
+                "sourceCutId": "short-support",
+                "label": "Short support",
+                "length": 560
+              },
+              {
+                "sourceCutId": "short-support",
+                "label": "Short support",
+                "length": 560
+              },
+              {
+                "sourceCutId": "short-support",
+                "label": "Short support",
+                "length": 560
+              },
+              {
+                "sourceCutId": "short-support",
+                "label": "Short support",
+                "length": 560
+              },
+              {
+                "sourceCutId": "plate-strip",
+                "label": "Plate strip",
+                "length": 320
+              },
+              {
+                "sourceCutId": "plate-strip",
+                "label": "Plate strip",
+                "length": 320
+              },
+              {
+                "sourceCutId": "plate-strip",
+                "label": "Plate strip",
+                "length": 320
+              },
+              {
+                "sourceCutId": "plate-strip",
+                "label": "Plate strip",
+                "length": 320
+              },
+              {
+                "sourceCutId": "plate-strip",
+                "label": "Plate strip",
+                "length": 320
+              },
+              {
+                "sourceCutId": "plate-strip",
+                "label": "Plate strip",
+                "length": 320
+              },
+              {
+                "sourceCutId": "plate-strip",
+                "label": "Plate strip",
+                "length": 320
+              },
+              {
+                "sourceCutId": "plate-strip",
+                "label": "Plate strip",
+                "length": 320
+              },
+              {
+                "sourceCutId": "plate-strip",
+                "label": "Plate strip",
+                "length": 320
+              },
+              {
+                "sourceCutId": "plate-strip",
+                "label": "Plate strip",
+                "length": 320
+              },
+              {
+                "sourceCutId": "plate-strip",
+                "label": "Plate strip",
+                "length": 320
+              },
+              {
+                "sourceCutId": "plate-strip",
+                "label": "Plate strip",
+                "length": 320
+              }
+            ],
+            "kerfLoss": 48,
+            "trimLoss": 0,
+            "waste": 5312,
+            "wasteClass": "reusable",
+            "stockCost": null
+          }
+        ],
+        "unplacedCuts": [],
+        "warnings": [],
+        "scrapStrategy": "material_only",
+        "solverMode": "optimal",
+        "solverStatus": "optimal",
+        "searchTimeMs": 0,
+        "exploredStates": 0
+      }
+    },
+    {
+      "caseId": "1d-cost-tradeoff",
+      "title": "Stock cost versus leftover",
+      "description": "A longer stock piece leaves more material but has a lower declared price than the exact-fit alternative.",
+      "difficulty": "small",
+      "category": "mixed-stock",
+      "tags": [
+        "cost",
+        "mixed-stock",
+        "objective"
+      ],
+      "inputFile": "cases/1d-cost-tradeoff.json",
+      "source": "synthetic",
+      "license": "CC-BY-4.0",
+      "provenance": "Created by Technodweep from the production minimize-cost regression scenario.",
+      "solverStatus": "optimal",
+      "metrics": {
+        "stockPiecesUsed": 1,
+        "placedParts": 2,
+        "unplacedParts": 0,
+        "stockInputLength": 1200,
+        "finishedPartLength": 1000,
+        "kerfLossLength": 0,
+        "trimLossLength": 0,
+        "leftoverLength": 200,
+        "reusableRemnantCount": 1,
+        "reusableRemnantLength": 200,
+        "scrapLeftoverCount": 0,
+        "scrapLeftoverLength": 0,
+        "processLossLength": 0,
+        "disposableMaterialLength": 0,
+        "finishedPartYieldPercent": 83.333333,
+        "recoveryAdjustedEfficiencyPercent": 100,
+        "disposableMaterialPercent": 0
+      },
+      "timing": {
+        "rawSolveTimeMs": [
+          0.2163,
+          0.2129,
+          0.2142,
+          0.2121,
+          0.2108,
+          0.2112,
+          0.211,
+          0.2116,
+          0.2116,
+          0.2097,
+          0.2115,
+          0.2113,
+          0.2113,
+          0.2109,
+          0.2108,
+          0.2104,
+          0.211,
+          0.211,
+          0.2112,
+          0.2127,
+          0.2106,
+          0.2093,
+          0.211,
+          0.2109,
+          0.2114,
+          0.2109,
+          0.2092,
+          0.2112,
+          0.2113,
+          0.2109
+        ],
+        "p50SolveTimeMs": 0.211,
+        "p95SolveTimeMs": 0.2142
+      },
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "productionResult": {
+        "summary": {
+          "stockPiecesUsed": 1,
+          "totalCuts": 2,
+          "totalUnplacedCuts": 0,
+          "totalStockLength": 1200,
+          "totalCutLength": 1000,
+          "totalKerfLoss": 0,
+          "totalTrimLoss": 0,
+          "totalWaste": 200,
+          "wastePercent": 16.667,
+          "reusableOffcutCount": 1,
+          "reusableOffcutLength": 200,
+          "scrapCount": 0,
+          "scrapLength": 0,
+          "wasteBearingStockPieces": 1,
+          "zeroWasteStockPieces": 0,
+          "totalKnownCost": 20,
+          "unknownCostStockPieces": 0,
+          "costedStockPieces": 1
+        },
+        "plans": [
+          {
+            "stockInstanceId": "long-cheap-1",
+            "stockLabel": "Long cheap stock",
+            "stockLength": 1200,
+            "usableLength": 1200,
+            "cuts": [
+              {
+                "sourceCutId": "part-500",
+                "label": "500 mm part",
+                "length": 500
+              },
+              {
+                "sourceCutId": "part-500",
+                "label": "500 mm part",
+                "length": 500
+              }
+            ],
+            "kerfLoss": 0,
+            "trimLoss": 0,
+            "waste": 200,
+            "wasteClass": "reusable",
+            "stockCost": 20
+          }
+        ],
+        "unplacedCuts": [],
+        "warnings": [],
+        "scrapStrategy": "material_only",
+        "solverMode": "optimal",
+        "solverStatus": "optimal",
+        "searchTimeMs": 0,
+        "exploredStates": 10
+      }
+    },
+    {
+      "caseId": "1d-mixed-finite-stock",
+      "title": "Finite mixed stock inventory",
+      "description": "A small structural batch must fit across one 12 m length and two 6 m lengths with finite inventory.",
+      "difficulty": "medium",
+      "category": "mixed-stock",
+      "tags": [
+        "finite-inventory",
+        "mixed-stock",
+        "steel"
+      ],
+      "inputFile": "cases/1d-mixed-finite-stock.json",
+      "source": "synthetic",
+      "license": "CC-BY-4.0",
+      "provenance": "Created by Technodweep to test finite mixed-length stock accounting.",
+      "solverStatus": "heuristic",
+      "metrics": {
+        "stockPiecesUsed": 3,
+        "placedParts": 6,
+        "unplacedParts": 0,
+        "stockInputLength": 24000,
+        "finishedPartLength": 18000,
+        "kerfLossLength": 9,
+        "trimLossLength": 0,
+        "leftoverLength": 5991,
+        "reusableRemnantCount": 3,
+        "reusableRemnantLength": 5991,
+        "scrapLeftoverCount": 0,
+        "scrapLeftoverLength": 0,
+        "processLossLength": 9,
+        "disposableMaterialLength": 9,
+        "finishedPartYieldPercent": 75,
+        "recoveryAdjustedEfficiencyPercent": 99.9625,
+        "disposableMaterialPercent": 0.0375
+      },
+      "timing": {
+        "rawSolveTimeMs": [
+          0.2955,
+          0.2981,
+          0.3019,
+          0.3009,
+          0.3001,
+          0.2999,
+          0.2981,
+          0.3002,
+          0.2999,
+          0.3025,
+          0.2994,
+          0.298,
+          0.2998,
+          0.3131,
+          0.3141,
+          0.3008,
+          0.2989,
+          0.2999,
+          0.2999,
+          0.2989,
+          0.3,
+          0.2992,
+          0.3022,
+          0.3055,
+          0.3017,
+          0.3071,
+          0.3036,
+          0.2995,
+          0.2998,
+          0.3101
+        ],
+        "p50SolveTimeMs": 0.2999,
+        "p95SolveTimeMs": 0.3131
+      },
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "productionResult": {
+        "summary": {
+          "stockPiecesUsed": 3,
+          "totalCuts": 6,
+          "totalUnplacedCuts": 0,
+          "totalStockLength": 24000,
+          "totalCutLength": 18000,
+          "totalKerfLoss": 9,
+          "totalTrimLoss": 0,
+          "totalWaste": 5991,
+          "wastePercent": 25,
+          "reusableOffcutCount": 3,
+          "reusableOffcutLength": 5991,
+          "scrapCount": 0,
+          "scrapLength": 0,
+          "wasteBearingStockPieces": 3,
+          "zeroWasteStockPieces": 0,
+          "totalKnownCost": 215,
+          "unknownCostStockPieces": 0,
+          "costedStockPieces": 3
+        },
+        "plans": [
+          {
+            "stockInstanceId": "stock-6000-1",
+            "stockLabel": "6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "member-3000",
+                "label": "3000 mm member",
+                "length": 3000
+              },
+              {
+                "sourceCutId": "member-1500",
+                "label": "1500 mm member",
+                "length": 1500
+              }
+            ],
+            "kerfLoss": 3,
+            "trimLoss": 0,
+            "waste": 1497,
+            "wasteClass": "reusable",
+            "stockCost": 55
+          },
+          {
+            "stockInstanceId": "stock-6000-2",
+            "stockLabel": "6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "member-3000",
+                "label": "3000 mm member",
+                "length": 3000
+              }
+            ],
+            "kerfLoss": 0,
+            "trimLoss": 0,
+            "waste": 3000,
+            "wasteClass": "reusable",
+            "stockCost": 55
+          },
+          {
+            "stockInstanceId": "stock-12000-1",
+            "stockLabel": "12 m stock",
+            "stockLength": 12000,
+            "usableLength": 12000,
+            "cuts": [
+              {
+                "sourceCutId": "member-4500",
+                "label": "4500 mm member",
+                "length": 4500
+              },
+              {
+                "sourceCutId": "member-4500",
+                "label": "4500 mm member",
+                "length": 4500
+              },
+              {
+                "sourceCutId": "member-1500",
+                "label": "1500 mm member",
+                "length": 1500
+              }
+            ],
+            "kerfLoss": 6,
+            "trimLoss": 0,
+            "waste": 1494,
+            "wasteClass": "reusable",
+            "stockCost": 105
+          }
+        ],
+        "unplacedCuts": [],
+        "warnings": [],
+        "scrapStrategy": "prefer_exact_bars",
+        "solverMode": "fast",
+        "solverStatus": "heuristic",
+        "searchTimeMs": 0,
+        "exploredStates": 0
+      }
+    },
+    {
+      "caseId": "1d-pipe-batch",
+      "title": "Pipe fabrication batch",
+      "description": "A pipe-cutting batch uses four 6.5 m stock lengths with end cleanup, wheel kerf, and repeated labelled pieces.",
+      "difficulty": "medium",
+      "category": "pipe",
+      "tags": [
+        "pipe",
+        "batch",
+        "trim",
+        "kerf"
+      ],
+      "inputFile": "cases/1d-pipe-batch.json",
+      "source": "synthetic",
+      "license": "CC-BY-4.0",
+      "provenance": "Created by Technodweep as a realistic generic linear-stock pipe scenario.",
+      "solverStatus": "heuristic",
+      "metrics": {
+        "stockPiecesUsed": 4,
+        "placedParts": 14,
+        "unplacedParts": 0,
+        "stockInputLength": 26000,
+        "finishedPartLength": 21280,
+        "kerfLossLength": 30,
+        "trimLossLength": 40,
+        "leftoverLength": 4650,
+        "reusableRemnantCount": 2,
+        "reusableRemnantLength": 4428,
+        "scrapLeftoverCount": 2,
+        "scrapLeftoverLength": 222,
+        "processLossLength": 70,
+        "disposableMaterialLength": 292,
+        "finishedPartYieldPercent": 81.846154,
+        "recoveryAdjustedEfficiencyPercent": 98.876923,
+        "disposableMaterialPercent": 1.123077
+      },
+      "timing": {
+        "rawSolveTimeMs": [
+          0.4512,
+          0.4733,
+          0.4732,
+          0.4757,
+          0.4874,
+          0.5073,
+          0.5341,
+          0.5061,
+          0.5269,
+          0.5106,
+          0.5125,
+          0.5504,
+          0.5117,
+          0.5481,
+          0.5195,
+          0.5569,
+          0.5155,
+          0.5005,
+          0.5278,
+          0.5051,
+          0.5272,
+          0.5088,
+          0.5237,
+          0.5028,
+          0.4957,
+          0.5001,
+          0.4988,
+          0.5034,
+          0.5382,
+          0.5108
+        ],
+        "p50SolveTimeMs": 0.5088,
+        "p95SolveTimeMs": 0.5504
+      },
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "productionResult": {
+        "summary": {
+          "stockPiecesUsed": 4,
+          "totalCuts": 14,
+          "totalUnplacedCuts": 0,
+          "totalStockLength": 26000,
+          "totalCutLength": 21280,
+          "totalKerfLoss": 30,
+          "totalTrimLoss": 40,
+          "totalWaste": 4650,
+          "wastePercent": 18.154,
+          "reusableOffcutCount": 2,
+          "reusableOffcutLength": 4428,
+          "scrapCount": 2,
+          "scrapLength": 222,
+          "wasteBearingStockPieces": 4,
+          "zeroWasteStockPieces": 0,
+          "totalKnownCost": 288,
+          "unknownCostStockPieces": 0,
+          "costedStockPieces": 4
+        },
+        "plans": [
+          {
+            "stockInstanceId": "pipe-6500-1",
+            "stockLabel": "6.5 m pipe",
+            "stockLength": 6500,
+            "usableLength": 6490,
+            "cuts": [
+              {
+                "sourceCutId": "riser",
+                "label": "Riser",
+                "length": 2100
+              },
+              {
+                "sourceCutId": "riser",
+                "label": "Riser",
+                "length": 2100
+              },
+              {
+                "sourceCutId": "riser",
+                "label": "Riser",
+                "length": 2100
+              }
+            ],
+            "kerfLoss": 6,
+            "trimLoss": 10,
+            "waste": 184,
+            "wasteClass": "scrap",
+            "stockCost": 72
+          },
+          {
+            "stockInstanceId": "pipe-6500-2",
+            "stockLabel": "6.5 m pipe",
+            "stockLength": 6500,
+            "usableLength": 6490,
+            "cuts": [
+              {
+                "sourceCutId": "riser",
+                "label": "Riser",
+                "length": 2100
+              },
+              {
+                "sourceCutId": "cross-member",
+                "label": "Cross member",
+                "length": 1750
+              },
+              {
+                "sourceCutId": "cross-member",
+                "label": "Cross member",
+                "length": 1750
+              }
+            ],
+            "kerfLoss": 6,
+            "trimLoss": 10,
+            "waste": 884,
+            "wasteClass": "reusable",
+            "stockCost": 72
+          },
+          {
+            "stockInstanceId": "pipe-6500-3",
+            "stockLabel": "6.5 m pipe",
+            "stockLength": 6500,
+            "usableLength": 6490,
+            "cuts": [
+              {
+                "sourceCutId": "cross-member",
+                "label": "Cross member",
+                "length": 1750
+              },
+              {
+                "sourceCutId": "cross-member",
+                "label": "Cross member",
+                "length": 1750
+              },
+              {
+                "sourceCutId": "connector",
+                "label": "Connector",
+                "length": 980
+              },
+              {
+                "sourceCutId": "connector",
+                "label": "Connector",
+                "length": 980
+              },
+              {
+                "sourceCutId": "connector",
+                "label": "Connector",
+                "length": 980
+              }
+            ],
+            "kerfLoss": 12,
+            "trimLoss": 10,
+            "waste": 38,
+            "wasteClass": "scrap",
+            "stockCost": 72
+          },
+          {
+            "stockInstanceId": "pipe-6500-4",
+            "stockLabel": "6.5 m pipe",
+            "stockLength": 6500,
+            "usableLength": 6490,
+            "cuts": [
+              {
+                "sourceCutId": "connector",
+                "label": "Connector",
+                "length": 980
+              },
+              {
+                "sourceCutId": "connector",
+                "label": "Connector",
+                "length": 980
+              },
+              {
+                "sourceCutId": "connector",
+                "label": "Connector",
+                "length": 980
+              }
+            ],
+            "kerfLoss": 6,
+            "trimLoss": 10,
+            "waste": 3544,
+            "wasteClass": "reusable",
+            "stockCost": 72
+          }
+        ],
+        "unplacedCuts": [],
+        "warnings": [],
+        "scrapStrategy": "concentrate_offcuts",
+        "solverMode": "fast",
+        "solverStatus": "heuristic",
+        "searchTimeMs": 0,
+        "exploredStates": 0
+      }
+    },
+    {
+      "caseId": "1d-aluminium-profile",
+      "title": "Aluminium extrusion batch",
+      "description": "A repeated aluminium profile order uses five 6.5 m extrusions with blade kerf and reusable-offcut handling.",
+      "difficulty": "medium",
+      "category": "aluminium",
+      "tags": [
+        "aluminium",
+        "profile",
+        "repeated-cuts"
+      ],
+      "inputFile": "cases/1d-aluminium-profile.json",
+      "source": "synthetic",
+      "license": "CC-BY-4.0",
+      "provenance": "Created by Technodweep as a realistic generic aluminium extrusion scenario.",
+      "solverStatus": "heuristic",
+      "metrics": {
+        "stockPiecesUsed": 5,
+        "placedParts": 24,
+        "unplacedParts": 0,
+        "stockInputLength": 32500,
+        "finishedPartLength": 27300,
+        "kerfLossLength": 76,
+        "trimLossLength": 50,
+        "leftoverLength": 5074,
+        "reusableRemnantCount": 5,
+        "reusableRemnantLength": 5074,
+        "scrapLeftoverCount": 0,
+        "scrapLeftoverLength": 0,
+        "processLossLength": 126,
+        "disposableMaterialLength": 126,
+        "finishedPartYieldPercent": 84,
+        "recoveryAdjustedEfficiencyPercent": 99.612308,
+        "disposableMaterialPercent": 0.387692
+      },
+      "timing": {
+        "rawSolveTimeMs": [
+          0.7482,
+          0.7094,
+          0.714,
+          0.7036,
+          0.6949,
+          0.6913,
+          0.6925,
+          0.6992,
+          0.694,
+          0.6942,
+          0.6932,
+          0.6908,
+          0.6904,
+          0.7373,
+          0.6892,
+          0.7878,
+          0.7284,
+          0.7033,
+          0.6914,
+          0.7019,
+          0.6841,
+          0.6985,
+          0.6945,
+          0.6927,
+          0.6887,
+          0.6945,
+          0.6995,
+          0.695,
+          0.6897,
+          0.6863
+        ],
+        "p50SolveTimeMs": 0.6945,
+        "p95SolveTimeMs": 0.7482
+      },
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "productionResult": {
+        "summary": {
+          "stockPiecesUsed": 5,
+          "totalCuts": 24,
+          "totalUnplacedCuts": 0,
+          "totalStockLength": 32500,
+          "totalCutLength": 27300,
+          "totalKerfLoss": 76,
+          "totalTrimLoss": 50,
+          "totalWaste": 5074,
+          "wastePercent": 16,
+          "reusableOffcutCount": 5,
+          "reusableOffcutLength": 5074,
+          "scrapCount": 0,
+          "scrapLength": 0,
+          "wasteBearingStockPieces": 5,
+          "zeroWasteStockPieces": 0,
+          "totalKnownCost": 240,
+          "unknownCostStockPieces": 0,
+          "costedStockPieces": 5
+        },
+        "plans": [
+          {
+            "stockInstanceId": "profile-6500-1",
+            "stockLabel": "6.5 m aluminium profile",
+            "stockLength": 6500,
+            "usableLength": 6490,
+            "cuts": [
+              {
+                "sourceCutId": "upright",
+                "label": "Upright",
+                "length": 1850
+              },
+              {
+                "sourceCutId": "upright",
+                "label": "Upright",
+                "length": 1850
+              },
+              {
+                "sourceCutId": "brace",
+                "label": "Brace",
+                "length": 620
+              },
+              {
+                "sourceCutId": "brace",
+                "label": "Brace",
+                "length": 620
+              },
+              {
+                "sourceCutId": "brace",
+                "label": "Brace",
+                "length": 620
+              }
+            ],
+            "kerfLoss": 16,
+            "trimLoss": 10,
+            "waste": 914,
+            "wasteClass": "reusable",
+            "stockCost": 48
+          },
+          {
+            "stockInstanceId": "profile-6500-2",
+            "stockLabel": "6.5 m aluminium profile",
+            "stockLength": 6500,
+            "usableLength": 6490,
+            "cuts": [
+              {
+                "sourceCutId": "upright",
+                "label": "Upright",
+                "length": 1850
+              },
+              {
+                "sourceCutId": "rail",
+                "label": "Rail",
+                "length": 1250
+              },
+              {
+                "sourceCutId": "rail",
+                "label": "Rail",
+                "length": 1250
+              },
+              {
+                "sourceCutId": "brace",
+                "label": "Brace",
+                "length": 620
+              },
+              {
+                "sourceCutId": "brace",
+                "label": "Brace",
+                "length": 620
+              }
+            ],
+            "kerfLoss": 16,
+            "trimLoss": 10,
+            "waste": 884,
+            "wasteClass": "reusable",
+            "stockCost": 48
+          },
+          {
+            "stockInstanceId": "profile-6500-3",
+            "stockLabel": "6.5 m aluminium profile",
+            "stockLength": 6500,
+            "usableLength": 6490,
+            "cuts": [
+              {
+                "sourceCutId": "upright",
+                "label": "Upright",
+                "length": 1850
+              },
+              {
+                "sourceCutId": "rail",
+                "label": "Rail",
+                "length": 1250
+              },
+              {
+                "sourceCutId": "rail",
+                "label": "Rail",
+                "length": 1250
+              },
+              {
+                "sourceCutId": "brace",
+                "label": "Brace",
+                "length": 620
+              },
+              {
+                "sourceCutId": "brace",
+                "label": "Brace",
+                "length": 620
+              }
+            ],
+            "kerfLoss": 16,
+            "trimLoss": 10,
+            "waste": 884,
+            "wasteClass": "reusable",
+            "stockCost": 48
+          },
+          {
+            "stockInstanceId": "profile-6500-4",
+            "stockLabel": "6.5 m aluminium profile",
+            "stockLength": 6500,
+            "usableLength": 6490,
+            "cuts": [
+              {
+                "sourceCutId": "upright",
+                "label": "Upright",
+                "length": 1850
+              },
+              {
+                "sourceCutId": "rail",
+                "label": "Rail",
+                "length": 1250
+              },
+              {
+                "sourceCutId": "rail",
+                "label": "Rail",
+                "length": 1250
+              },
+              {
+                "sourceCutId": "brace",
+                "label": "Brace",
+                "length": 620
+              },
+              {
+                "sourceCutId": "brace",
+                "label": "Brace",
+                "length": 620
+              }
+            ],
+            "kerfLoss": 16,
+            "trimLoss": 10,
+            "waste": 884,
+            "wasteClass": "reusable",
+            "stockCost": 48
+          },
+          {
+            "stockInstanceId": "profile-6500-5",
+            "stockLabel": "6.5 m aluminium profile",
+            "stockLength": 6500,
+            "usableLength": 6490,
+            "cuts": [
+              {
+                "sourceCutId": "upright",
+                "label": "Upright",
+                "length": 1850
+              },
+              {
+                "sourceCutId": "rail",
+                "label": "Rail",
+                "length": 1250
+              },
+              {
+                "sourceCutId": "rail",
+                "label": "Rail",
+                "length": 1250
+              },
+              {
+                "sourceCutId": "brace",
+                "label": "Brace",
+                "length": 620
+              }
+            ],
+            "kerfLoss": 12,
+            "trimLoss": 10,
+            "waste": 1508,
+            "wasteClass": "reusable",
+            "stockCost": 48
+          }
+        ],
+        "unplacedCuts": [],
+        "warnings": [],
+        "scrapStrategy": "minimize_tiny_scrap",
+        "solverMode": "fast",
+        "solverStatus": "heuristic",
+        "searchTimeMs": 0,
+        "exploredStates": 0
+      }
+    },
+    {
+      "caseId": "1d-oversized-cut",
+      "title": "Oversized required piece",
+      "description": "One required piece exceeds every usable stock length and must remain explicitly unplaced while smaller pieces are retained.",
+      "difficulty": "small",
+      "category": "failure-boundary",
+      "tags": [
+        "unplaced",
+        "oversized"
+      ],
+      "inputFile": "cases/1d-oversized-cut.json",
+      "source": "synthetic",
+      "license": "CC-BY-4.0",
+      "provenance": "Created by Technodweep to verify that oversized requirements are never silently dropped.",
+      "solverStatus": "heuristic",
+      "metrics": {
+        "stockPiecesUsed": 1,
+        "placedParts": 2,
+        "unplacedParts": 1,
+        "stockInputLength": 6000,
+        "finishedPartLength": 4000,
+        "kerfLossLength": 3,
+        "trimLossLength": 0,
+        "leftoverLength": 1997,
+        "reusableRemnantCount": 1,
+        "reusableRemnantLength": 1997,
+        "scrapLeftoverCount": 0,
+        "scrapLeftoverLength": 0,
+        "processLossLength": 3,
+        "disposableMaterialLength": 3,
+        "finishedPartYieldPercent": 66.666667,
+        "recoveryAdjustedEfficiencyPercent": 99.95,
+        "disposableMaterialPercent": 0.05
+      },
+      "timing": {
+        "rawSolveTimeMs": [
+          0.1833,
+          0.1849,
+          0.1853,
+          0.1875,
+          0.1849,
+          0.1884,
+          0.1878,
+          0.1932,
+          0.1852,
+          0.2484,
+          0.201,
+          0.1896,
+          0.1859,
+          0.1851,
+          0.1855,
+          0.1859,
+          0.1886,
+          0.1854,
+          0.1853,
+          0.1879,
+          0.188,
+          0.1853,
+          0.1856,
+          0.1855,
+          0.1855,
+          0.1859,
+          0.184,
+          0.1873,
+          0.1868,
+          0.1864
+        ],
+        "p50SolveTimeMs": 0.1859,
+        "p95SolveTimeMs": 0.201
+      },
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "productionResult": {
+        "summary": {
+          "stockPiecesUsed": 1,
+          "totalCuts": 2,
+          "totalUnplacedCuts": 1,
+          "totalStockLength": 6000,
+          "totalCutLength": 4000,
+          "totalKerfLoss": 3,
+          "totalTrimLoss": 0,
+          "totalWaste": 1997,
+          "wastePercent": 33.333,
+          "reusableOffcutCount": 1,
+          "reusableOffcutLength": 1997,
+          "scrapCount": 0,
+          "scrapLength": 0,
+          "wasteBearingStockPieces": 1,
+          "zeroWasteStockPieces": 0,
+          "totalKnownCost": 0,
+          "unknownCostStockPieces": 1,
+          "costedStockPieces": 0
+        },
+        "plans": [
+          {
+            "stockInstanceId": "stock-6000-1",
+            "stockLabel": "6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "regular",
+                "label": "Regular member",
+                "length": 2000
+              },
+              {
+                "sourceCutId": "regular",
+                "label": "Regular member",
+                "length": 2000
+              }
+            ],
+            "kerfLoss": 3,
+            "trimLoss": 0,
+            "waste": 1997,
+            "wasteClass": "reusable",
+            "stockCost": null
+          }
+        ],
+        "unplacedCuts": [
+          {
+            "sourceCutId": "oversized",
+            "label": "Oversized member",
+            "length": 6500
+          }
+        ],
+        "warnings": [
+          "Oversized member is longer than the largest usable stock length.",
+          "1 cut piece could not be placed."
+        ],
+        "scrapStrategy": "material_only",
+        "solverMode": "fast",
+        "solverStatus": "heuristic",
+        "searchTimeMs": 0,
+        "exploredStates": 0
+      }
+    },
+    {
+      "caseId": "1d-stock-exhausted",
+      "title": "Finite inventory exhausted",
+      "description": "Two required parts compete for one stock piece, so the result must account for one placed and one unplaced part.",
+      "difficulty": "small",
+      "category": "failure-boundary",
+      "tags": [
+        "unplaced",
+        "finite-inventory"
+      ],
+      "inputFile": "cases/1d-stock-exhausted.json",
+      "source": "synthetic",
+      "license": "CC-BY-4.0",
+      "provenance": "Created by Technodweep to exercise finite-inventory feasibility reporting.",
+      "solverStatus": "heuristic",
+      "metrics": {
+        "stockPiecesUsed": 1,
+        "placedParts": 1,
+        "unplacedParts": 1,
+        "stockInputLength": 1000,
+        "finishedPartLength": 600,
+        "kerfLossLength": 0,
+        "trimLossLength": 0,
+        "leftoverLength": 400,
+        "reusableRemnantCount": 1,
+        "reusableRemnantLength": 400,
+        "scrapLeftoverCount": 0,
+        "scrapLeftoverLength": 0,
+        "processLossLength": 0,
+        "disposableMaterialLength": 0,
+        "finishedPartYieldPercent": 60,
+        "recoveryAdjustedEfficiencyPercent": 100,
+        "disposableMaterialPercent": 0
+      },
+      "timing": {
+        "rawSolveTimeMs": [
+          0.1507,
+          0.153,
+          0.1523,
+          0.1524,
+          0.1519,
+          0.1522,
+          0.1531,
+          0.1516,
+          0.1518,
+          0.1526,
+          0.1517,
+          0.1519,
+          0.1555,
+          0.152,
+          0.1519,
+          0.1555,
+          0.152,
+          0.1517,
+          0.1533,
+          0.1516,
+          0.1518,
+          0.1534,
+          0.1521,
+          0.1522,
+          0.156,
+          0.152,
+          0.1523,
+          0.1546,
+          0.152,
+          0.1554
+        ],
+        "p50SolveTimeMs": 0.1521,
+        "p95SolveTimeMs": 0.1555
+      },
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "productionResult": {
+        "summary": {
+          "stockPiecesUsed": 1,
+          "totalCuts": 1,
+          "totalUnplacedCuts": 1,
+          "totalStockLength": 1000,
+          "totalCutLength": 600,
+          "totalKerfLoss": 0,
+          "totalTrimLoss": 0,
+          "totalWaste": 400,
+          "wastePercent": 40,
+          "reusableOffcutCount": 1,
+          "reusableOffcutLength": 400,
+          "scrapCount": 0,
+          "scrapLength": 0,
+          "wasteBearingStockPieces": 1,
+          "zeroWasteStockPieces": 0,
+          "totalKnownCost": 0,
+          "unknownCostStockPieces": 1,
+          "costedStockPieces": 0
+        },
+        "plans": [
+          {
+            "stockInstanceId": "stock-1000-1",
+            "stockLabel": "1000 mm stock",
+            "stockLength": 1000,
+            "usableLength": 1000,
+            "cuts": [
+              {
+                "sourceCutId": "part-600",
+                "label": "600 mm part",
+                "length": 600
+              }
+            ],
+            "kerfLoss": 0,
+            "trimLoss": 0,
+            "waste": 400,
+            "wasteClass": "reusable",
+            "stockCost": null
+          }
+        ],
+        "unplacedCuts": [
+          {
+            "sourceCutId": "part-600",
+            "label": "600 mm part",
+            "length": 600
+          }
+        ],
+        "warnings": [
+          "1 cut piece could not be placed."
+        ],
+        "scrapStrategy": "material_only",
+        "solverMode": "fast",
+        "solverStatus": "heuristic",
+        "searchTimeMs": 0,
+        "exploredStates": 0
+      }
+    },
+    {
+      "caseId": "1d-high-piece-count",
+      "title": "High repeated-piece count",
+      "description": "Two hundred repeated steel parts exercise deterministic large-job heuristics with unlimited 6 m stock generation.",
+      "difficulty": "large",
+      "category": "scale",
+      "tags": [
+        "large",
+        "unlimited-stock",
+        "repeated-cuts"
+      ],
+      "inputFile": "cases/1d-high-piece-count.json",
+      "source": "synthetic",
+      "license": "CC-BY-4.0",
+      "provenance": "Created by Technodweep as a synthetic scale and repeated-pattern scenario.",
+      "solverStatus": "heuristic",
+      "metrics": {
+        "stockPiecesUsed": 45,
+        "placedParts": 200,
+        "unplacedParts": 0,
+        "stockInputLength": 270000,
+        "finishedPartLength": 261600,
+        "kerfLossLength": 465,
+        "trimLossLength": 0,
+        "leftoverLength": 7935,
+        "reusableRemnantCount": 1,
+        "reusableRemnantLength": 2127,
+        "scrapLeftoverCount": 44,
+        "scrapLeftoverLength": 5808,
+        "processLossLength": 465,
+        "disposableMaterialLength": 6273,
+        "finishedPartYieldPercent": 96.888889,
+        "recoveryAdjustedEfficiencyPercent": 97.676667,
+        "disposableMaterialPercent": 2.323333
+      },
+      "timing": {
+        "rawSolveTimeMs": [
+          10.8548,
+          10.8875,
+          11.0113,
+          10.808,
+          10.7138,
+          10.8353,
+          10.8646,
+          10.8072,
+          10.8199,
+          10.7458,
+          10.8915,
+          10.858,
+          10.7893,
+          10.8409,
+          10.8832,
+          10.8875,
+          10.8236,
+          10.8261,
+          10.8605,
+          11.064,
+          10.9369,
+          10.8401,
+          10.9755,
+          11.0501,
+          11.0655,
+          10.9528,
+          10.8434,
+          10.8032,
+          10.969,
+          11.0436
+        ],
+        "p50SolveTimeMs": 10.858,
+        "p95SolveTimeMs": 11.064
+      },
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "productionResult": {
+        "summary": {
+          "stockPiecesUsed": 45,
+          "totalCuts": 200,
+          "totalUnplacedCuts": 0,
+          "totalStockLength": 270000,
+          "totalCutLength": 261600,
+          "totalKerfLoss": 465,
+          "totalTrimLoss": 0,
+          "totalWaste": 7935,
+          "wastePercent": 3.111,
+          "reusableOffcutCount": 1,
+          "reusableOffcutLength": 2127,
+          "scrapCount": 44,
+          "scrapLength": 5808,
+          "wasteBearingStockPieces": 45,
+          "zeroWasteStockPieces": 0,
+          "totalKnownCost": 0,
+          "unknownCostStockPieces": 45,
+          "costedStockPieces": 0
+        },
+        "plans": [
+          {
+            "stockInstanceId": "stock-6000-1",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-2250",
+                "label": "2250 mm member",
+                "length": 2250
+              },
+              {
+                "sourceCutId": "part-2250",
+                "label": "2250 mm member",
+                "length": 2250
+              },
+              {
+                "sourceCutId": "part-1450",
+                "label": "1450 mm member",
+                "length": 1450
+              }
+            ],
+            "kerfLoss": 6,
+            "trimLoss": 0,
+            "waste": 44,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-2",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-2250",
+                "label": "2250 mm member",
+                "length": 2250
+              },
+              {
+                "sourceCutId": "part-2250",
+                "label": "2250 mm member",
+                "length": 2250
+              },
+              {
+                "sourceCutId": "part-1450",
+                "label": "1450 mm member",
+                "length": 1450
+              }
+            ],
+            "kerfLoss": 6,
+            "trimLoss": 0,
+            "waste": 44,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-3",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-2250",
+                "label": "2250 mm member",
+                "length": 2250
+              },
+              {
+                "sourceCutId": "part-2250",
+                "label": "2250 mm member",
+                "length": 2250
+              },
+              {
+                "sourceCutId": "part-1450",
+                "label": "1450 mm member",
+                "length": 1450
+              }
+            ],
+            "kerfLoss": 6,
+            "trimLoss": 0,
+            "waste": 44,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-4",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-2250",
+                "label": "2250 mm member",
+                "length": 2250
+              },
+              {
+                "sourceCutId": "part-2250",
+                "label": "2250 mm member",
+                "length": 2250
+              },
+              {
+                "sourceCutId": "part-1450",
+                "label": "1450 mm member",
+                "length": 1450
+              }
+            ],
+            "kerfLoss": 6,
+            "trimLoss": 0,
+            "waste": 44,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-5",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-2250",
+                "label": "2250 mm member",
+                "length": 2250
+              },
+              {
+                "sourceCutId": "part-2250",
+                "label": "2250 mm member",
+                "length": 2250
+              },
+              {
+                "sourceCutId": "part-1450",
+                "label": "1450 mm member",
+                "length": 1450
+              }
+            ],
+            "kerfLoss": 6,
+            "trimLoss": 0,
+            "waste": 44,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-6",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-2250",
+                "label": "2250 mm member",
+                "length": 2250
+              },
+              {
+                "sourceCutId": "part-2250",
+                "label": "2250 mm member",
+                "length": 2250
+              },
+              {
+                "sourceCutId": "part-1450",
+                "label": "1450 mm member",
+                "length": 1450
+              }
+            ],
+            "kerfLoss": 6,
+            "trimLoss": 0,
+            "waste": 44,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-7",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-2250",
+                "label": "2250 mm member",
+                "length": 2250
+              },
+              {
+                "sourceCutId": "part-2250",
+                "label": "2250 mm member",
+                "length": 2250
+              },
+              {
+                "sourceCutId": "part-1450",
+                "label": "1450 mm member",
+                "length": 1450
+              }
+            ],
+            "kerfLoss": 6,
+            "trimLoss": 0,
+            "waste": 44,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-8",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-2250",
+                "label": "2250 mm member",
+                "length": 2250
+              },
+              {
+                "sourceCutId": "part-2250",
+                "label": "2250 mm member",
+                "length": 2250
+              },
+              {
+                "sourceCutId": "part-1450",
+                "label": "1450 mm member",
+                "length": 1450
+              }
+            ],
+            "kerfLoss": 6,
+            "trimLoss": 0,
+            "waste": 44,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-9",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-2250",
+                "label": "2250 mm member",
+                "length": 2250
+              },
+              {
+                "sourceCutId": "part-2250",
+                "label": "2250 mm member",
+                "length": 2250
+              },
+              {
+                "sourceCutId": "part-1450",
+                "label": "1450 mm member",
+                "length": 1450
+              }
+            ],
+            "kerfLoss": 6,
+            "trimLoss": 0,
+            "waste": 44,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-10",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-2250",
+                "label": "2250 mm member",
+                "length": 2250
+              },
+              {
+                "sourceCutId": "part-2250",
+                "label": "2250 mm member",
+                "length": 2250
+              },
+              {
+                "sourceCutId": "part-1450",
+                "label": "1450 mm member",
+                "length": 1450
+              }
+            ],
+            "kerfLoss": 6,
+            "trimLoss": 0,
+            "waste": 44,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-11",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-2100",
+                "label": "2100 mm member",
+                "length": 2100
+              },
+              {
+                "sourceCutId": "part-2100",
+                "label": "2100 mm member",
+                "length": 2100
+              },
+              {
+                "sourceCutId": "part-1600",
+                "label": "1600 mm member",
+                "length": 1600
+              }
+            ],
+            "kerfLoss": 6,
+            "trimLoss": 0,
+            "waste": 194,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-12",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-2100",
+                "label": "2100 mm member",
+                "length": 2100
+              },
+              {
+                "sourceCutId": "part-2100",
+                "label": "2100 mm member",
+                "length": 2100
+              },
+              {
+                "sourceCutId": "part-1600",
+                "label": "1600 mm member",
+                "length": 1600
+              }
+            ],
+            "kerfLoss": 6,
+            "trimLoss": 0,
+            "waste": 194,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-13",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-2100",
+                "label": "2100 mm member",
+                "length": 2100
+              },
+              {
+                "sourceCutId": "part-2100",
+                "label": "2100 mm member",
+                "length": 2100
+              },
+              {
+                "sourceCutId": "part-1600",
+                "label": "1600 mm member",
+                "length": 1600
+              }
+            ],
+            "kerfLoss": 6,
+            "trimLoss": 0,
+            "waste": 194,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-14",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-2100",
+                "label": "2100 mm member",
+                "length": 2100
+              },
+              {
+                "sourceCutId": "part-2100",
+                "label": "2100 mm member",
+                "length": 2100
+              },
+              {
+                "sourceCutId": "part-1600",
+                "label": "1600 mm member",
+                "length": 1600
+              }
+            ],
+            "kerfLoss": 6,
+            "trimLoss": 0,
+            "waste": 194,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-15",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-2100",
+                "label": "2100 mm member",
+                "length": 2100
+              },
+              {
+                "sourceCutId": "part-2100",
+                "label": "2100 mm member",
+                "length": 2100
+              },
+              {
+                "sourceCutId": "part-1600",
+                "label": "1600 mm member",
+                "length": 1600
+              }
+            ],
+            "kerfLoss": 6,
+            "trimLoss": 0,
+            "waste": 194,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-16",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-2100",
+                "label": "2100 mm member",
+                "length": 2100
+              },
+              {
+                "sourceCutId": "part-2100",
+                "label": "2100 mm member",
+                "length": 2100
+              },
+              {
+                "sourceCutId": "part-1600",
+                "label": "1600 mm member",
+                "length": 1600
+              }
+            ],
+            "kerfLoss": 6,
+            "trimLoss": 0,
+            "waste": 194,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-17",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-2100",
+                "label": "2100 mm member",
+                "length": 2100
+              },
+              {
+                "sourceCutId": "part-2100",
+                "label": "2100 mm member",
+                "length": 2100
+              },
+              {
+                "sourceCutId": "part-1600",
+                "label": "1600 mm member",
+                "length": 1600
+              }
+            ],
+            "kerfLoss": 6,
+            "trimLoss": 0,
+            "waste": 194,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-18",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-2100",
+                "label": "2100 mm member",
+                "length": 2100
+              },
+              {
+                "sourceCutId": "part-2100",
+                "label": "2100 mm member",
+                "length": 2100
+              },
+              {
+                "sourceCutId": "part-1600",
+                "label": "1600 mm member",
+                "length": 1600
+              }
+            ],
+            "kerfLoss": 6,
+            "trimLoss": 0,
+            "waste": 194,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-19",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-2100",
+                "label": "2100 mm member",
+                "length": 2100
+              },
+              {
+                "sourceCutId": "part-2100",
+                "label": "2100 mm member",
+                "length": 2100
+              },
+              {
+                "sourceCutId": "part-1600",
+                "label": "1600 mm member",
+                "length": 1600
+              }
+            ],
+            "kerfLoss": 6,
+            "trimLoss": 0,
+            "waste": 194,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-20",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-2100",
+                "label": "2100 mm member",
+                "length": 2100
+              },
+              {
+                "sourceCutId": "part-2100",
+                "label": "2100 mm member",
+                "length": 2100
+              },
+              {
+                "sourceCutId": "part-1600",
+                "label": "1600 mm member",
+                "length": 1600
+              }
+            ],
+            "kerfLoss": 6,
+            "trimLoss": 0,
+            "waste": 194,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-21",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-1850",
+                "label": "1850 mm member",
+                "length": 1850
+              },
+              {
+                "sourceCutId": "part-1850",
+                "label": "1850 mm member",
+                "length": 1850
+              },
+              {
+                "sourceCutId": "part-1850",
+                "label": "1850 mm member",
+                "length": 1850
+              },
+              {
+                "sourceCutId": "part-320",
+                "label": "320 mm member",
+                "length": 320
+              }
+            ],
+            "kerfLoss": 9,
+            "trimLoss": 0,
+            "waste": 121,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-22",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-1850",
+                "label": "1850 mm member",
+                "length": 1850
+              },
+              {
+                "sourceCutId": "part-1850",
+                "label": "1850 mm member",
+                "length": 1850
+              },
+              {
+                "sourceCutId": "part-1850",
+                "label": "1850 mm member",
+                "length": 1850
+              },
+              {
+                "sourceCutId": "part-320",
+                "label": "320 mm member",
+                "length": 320
+              }
+            ],
+            "kerfLoss": 9,
+            "trimLoss": 0,
+            "waste": 121,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-23",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-1850",
+                "label": "1850 mm member",
+                "length": 1850
+              },
+              {
+                "sourceCutId": "part-1850",
+                "label": "1850 mm member",
+                "length": 1850
+              },
+              {
+                "sourceCutId": "part-1850",
+                "label": "1850 mm member",
+                "length": 1850
+              },
+              {
+                "sourceCutId": "part-320",
+                "label": "320 mm member",
+                "length": 320
+              }
+            ],
+            "kerfLoss": 9,
+            "trimLoss": 0,
+            "waste": 121,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-24",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-1850",
+                "label": "1850 mm member",
+                "length": 1850
+              },
+              {
+                "sourceCutId": "part-1850",
+                "label": "1850 mm member",
+                "length": 1850
+              },
+              {
+                "sourceCutId": "part-1850",
+                "label": "1850 mm member",
+                "length": 1850
+              },
+              {
+                "sourceCutId": "part-320",
+                "label": "320 mm member",
+                "length": 320
+              }
+            ],
+            "kerfLoss": 9,
+            "trimLoss": 0,
+            "waste": 121,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-25",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-1850",
+                "label": "1850 mm member",
+                "length": 1850
+              },
+              {
+                "sourceCutId": "part-1850",
+                "label": "1850 mm member",
+                "length": 1850
+              },
+              {
+                "sourceCutId": "part-1850",
+                "label": "1850 mm member",
+                "length": 1850
+              },
+              {
+                "sourceCutId": "part-320",
+                "label": "320 mm member",
+                "length": 320
+              }
+            ],
+            "kerfLoss": 9,
+            "trimLoss": 0,
+            "waste": 121,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-26",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-1850",
+                "label": "1850 mm member",
+                "length": 1850
+              },
+              {
+                "sourceCutId": "part-1850",
+                "label": "1850 mm member",
+                "length": 1850
+              },
+              {
+                "sourceCutId": "part-1850",
+                "label": "1850 mm member",
+                "length": 1850
+              },
+              {
+                "sourceCutId": "part-320",
+                "label": "320 mm member",
+                "length": 320
+              }
+            ],
+            "kerfLoss": 9,
+            "trimLoss": 0,
+            "waste": 121,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-27",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-1850",
+                "label": "1850 mm member",
+                "length": 1850
+              },
+              {
+                "sourceCutId": "part-1850",
+                "label": "1850 mm member",
+                "length": 1850
+              },
+              {
+                "sourceCutId": "part-1600",
+                "label": "1600 mm member",
+                "length": 1600
+              },
+              {
+                "sourceCutId": "part-560",
+                "label": "560 mm member",
+                "length": 560
+              }
+            ],
+            "kerfLoss": 9,
+            "trimLoss": 0,
+            "waste": 131,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-28",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-1600",
+                "label": "1600 mm member",
+                "length": 1600
+              },
+              {
+                "sourceCutId": "part-1600",
+                "label": "1600 mm member",
+                "length": 1600
+              },
+              {
+                "sourceCutId": "part-1600",
+                "label": "1600 mm member",
+                "length": 1600
+              },
+              {
+                "sourceCutId": "part-980",
+                "label": "980 mm member",
+                "length": 980
+              }
+            ],
+            "kerfLoss": 9,
+            "trimLoss": 0,
+            "waste": 211,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-29",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-1600",
+                "label": "1600 mm member",
+                "length": 1600
+              },
+              {
+                "sourceCutId": "part-1600",
+                "label": "1600 mm member",
+                "length": 1600
+              },
+              {
+                "sourceCutId": "part-1600",
+                "label": "1600 mm member",
+                "length": 1600
+              },
+              {
+                "sourceCutId": "part-980",
+                "label": "980 mm member",
+                "length": 980
+              }
+            ],
+            "kerfLoss": 9,
+            "trimLoss": 0,
+            "waste": 211,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-30",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-1600",
+                "label": "1600 mm member",
+                "length": 1600
+              },
+              {
+                "sourceCutId": "part-1600",
+                "label": "1600 mm member",
+                "length": 1600
+              },
+              {
+                "sourceCutId": "part-1600",
+                "label": "1600 mm member",
+                "length": 1600
+              },
+              {
+                "sourceCutId": "part-980",
+                "label": "980 mm member",
+                "length": 980
+              }
+            ],
+            "kerfLoss": 9,
+            "trimLoss": 0,
+            "waste": 211,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-31",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-1450",
+                "label": "1450 mm member",
+                "length": 1450
+              },
+              {
+                "sourceCutId": "part-1450",
+                "label": "1450 mm member",
+                "length": 1450
+              },
+              {
+                "sourceCutId": "part-1450",
+                "label": "1450 mm member",
+                "length": 1450
+              },
+              {
+                "sourceCutId": "part-1450",
+                "label": "1450 mm member",
+                "length": 1450
+              }
+            ],
+            "kerfLoss": 9,
+            "trimLoss": 0,
+            "waste": 191,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-32",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-1450",
+                "label": "1450 mm member",
+                "length": 1450
+              },
+              {
+                "sourceCutId": "part-1450",
+                "label": "1450 mm member",
+                "length": 1450
+              },
+              {
+                "sourceCutId": "part-1450",
+                "label": "1450 mm member",
+                "length": 1450
+              },
+              {
+                "sourceCutId": "part-1450",
+                "label": "1450 mm member",
+                "length": 1450
+              }
+            ],
+            "kerfLoss": 9,
+            "trimLoss": 0,
+            "waste": 191,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-33",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-1450",
+                "label": "1450 mm member",
+                "length": 1450
+              },
+              {
+                "sourceCutId": "part-1450",
+                "label": "1450 mm member",
+                "length": 1450
+              },
+              {
+                "sourceCutId": "part-1220",
+                "label": "1220 mm member",
+                "length": 1220
+              },
+              {
+                "sourceCutId": "part-1220",
+                "label": "1220 mm member",
+                "length": 1220
+              },
+              {
+                "sourceCutId": "part-560",
+                "label": "560 mm member",
+                "length": 560
+              }
+            ],
+            "kerfLoss": 12,
+            "trimLoss": 0,
+            "waste": 88,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-34",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-1220",
+                "label": "1220 mm member",
+                "length": 1220
+              },
+              {
+                "sourceCutId": "part-1220",
+                "label": "1220 mm member",
+                "length": 1220
+              },
+              {
+                "sourceCutId": "part-1220",
+                "label": "1220 mm member",
+                "length": 1220
+              },
+              {
+                "sourceCutId": "part-1220",
+                "label": "1220 mm member",
+                "length": 1220
+              },
+              {
+                "sourceCutId": "part-980",
+                "label": "980 mm member",
+                "length": 980
+              }
+            ],
+            "kerfLoss": 12,
+            "trimLoss": 0,
+            "waste": 128,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-35",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-1220",
+                "label": "1220 mm member",
+                "length": 1220
+              },
+              {
+                "sourceCutId": "part-1220",
+                "label": "1220 mm member",
+                "length": 1220
+              },
+              {
+                "sourceCutId": "part-1220",
+                "label": "1220 mm member",
+                "length": 1220
+              },
+              {
+                "sourceCutId": "part-1220",
+                "label": "1220 mm member",
+                "length": 1220
+              },
+              {
+                "sourceCutId": "part-980",
+                "label": "980 mm member",
+                "length": 980
+              }
+            ],
+            "kerfLoss": 12,
+            "trimLoss": 0,
+            "waste": 128,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-36",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-1220",
+                "label": "1220 mm member",
+                "length": 1220
+              },
+              {
+                "sourceCutId": "part-1220",
+                "label": "1220 mm member",
+                "length": 1220
+              },
+              {
+                "sourceCutId": "part-1220",
+                "label": "1220 mm member",
+                "length": 1220
+              },
+              {
+                "sourceCutId": "part-1220",
+                "label": "1220 mm member",
+                "length": 1220
+              },
+              {
+                "sourceCutId": "part-980",
+                "label": "980 mm member",
+                "length": 980
+              }
+            ],
+            "kerfLoss": 12,
+            "trimLoss": 0,
+            "waste": 128,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-37",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-1220",
+                "label": "1220 mm member",
+                "length": 1220
+              },
+              {
+                "sourceCutId": "part-1220",
+                "label": "1220 mm member",
+                "length": 1220
+              },
+              {
+                "sourceCutId": "part-1220",
+                "label": "1220 mm member",
+                "length": 1220
+              },
+              {
+                "sourceCutId": "part-1220",
+                "label": "1220 mm member",
+                "length": 1220
+              },
+              {
+                "sourceCutId": "part-980",
+                "label": "980 mm member",
+                "length": 980
+              }
+            ],
+            "kerfLoss": 12,
+            "trimLoss": 0,
+            "waste": 128,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-38",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-1220",
+                "label": "1220 mm member",
+                "length": 1220
+              },
+              {
+                "sourceCutId": "part-1220",
+                "label": "1220 mm member",
+                "length": 1220
+              },
+              {
+                "sourceCutId": "part-980",
+                "label": "980 mm member",
+                "length": 980
+              },
+              {
+                "sourceCutId": "part-980",
+                "label": "980 mm member",
+                "length": 980
+              },
+              {
+                "sourceCutId": "part-980",
+                "label": "980 mm member",
+                "length": 980
+              },
+              {
+                "sourceCutId": "part-560",
+                "label": "560 mm member",
+                "length": 560
+              }
+            ],
+            "kerfLoss": 15,
+            "trimLoss": 0,
+            "waste": 45,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-39",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-980",
+                "label": "980 mm member",
+                "length": 980
+              },
+              {
+                "sourceCutId": "part-980",
+                "label": "980 mm member",
+                "length": 980
+              },
+              {
+                "sourceCutId": "part-980",
+                "label": "980 mm member",
+                "length": 980
+              },
+              {
+                "sourceCutId": "part-980",
+                "label": "980 mm member",
+                "length": 980
+              },
+              {
+                "sourceCutId": "part-980",
+                "label": "980 mm member",
+                "length": 980
+              },
+              {
+                "sourceCutId": "part-980",
+                "label": "980 mm member",
+                "length": 980
+              }
+            ],
+            "kerfLoss": 15,
+            "trimLoss": 0,
+            "waste": 105,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-40",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-980",
+                "label": "980 mm member",
+                "length": 980
+              },
+              {
+                "sourceCutId": "part-980",
+                "label": "980 mm member",
+                "length": 980
+              },
+              {
+                "sourceCutId": "part-980",
+                "label": "980 mm member",
+                "length": 980
+              },
+              {
+                "sourceCutId": "part-980",
+                "label": "980 mm member",
+                "length": 980
+              },
+              {
+                "sourceCutId": "part-750",
+                "label": "750 mm member",
+                "length": 750
+              },
+              {
+                "sourceCutId": "part-750",
+                "label": "750 mm member",
+                "length": 750
+              },
+              {
+                "sourceCutId": "part-560",
+                "label": "560 mm member",
+                "length": 560
+              }
+            ],
+            "kerfLoss": 18,
+            "trimLoss": 0,
+            "waste": 2,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-41",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-750",
+                "label": "750 mm member",
+                "length": 750
+              },
+              {
+                "sourceCutId": "part-750",
+                "label": "750 mm member",
+                "length": 750
+              },
+              {
+                "sourceCutId": "part-750",
+                "label": "750 mm member",
+                "length": 750
+              },
+              {
+                "sourceCutId": "part-750",
+                "label": "750 mm member",
+                "length": 750
+              },
+              {
+                "sourceCutId": "part-750",
+                "label": "750 mm member",
+                "length": 750
+              },
+              {
+                "sourceCutId": "part-750",
+                "label": "750 mm member",
+                "length": 750
+              },
+              {
+                "sourceCutId": "part-750",
+                "label": "750 mm member",
+                "length": 750
+              },
+              {
+                "sourceCutId": "part-560",
+                "label": "560 mm member",
+                "length": 560
+              }
+            ],
+            "kerfLoss": 21,
+            "trimLoss": 0,
+            "waste": 169,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-42",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-750",
+                "label": "750 mm member",
+                "length": 750
+              },
+              {
+                "sourceCutId": "part-750",
+                "label": "750 mm member",
+                "length": 750
+              },
+              {
+                "sourceCutId": "part-750",
+                "label": "750 mm member",
+                "length": 750
+              },
+              {
+                "sourceCutId": "part-750",
+                "label": "750 mm member",
+                "length": 750
+              },
+              {
+                "sourceCutId": "part-750",
+                "label": "750 mm member",
+                "length": 750
+              },
+              {
+                "sourceCutId": "part-750",
+                "label": "750 mm member",
+                "length": 750
+              },
+              {
+                "sourceCutId": "part-750",
+                "label": "750 mm member",
+                "length": 750
+              },
+              {
+                "sourceCutId": "part-560",
+                "label": "560 mm member",
+                "length": 560
+              }
+            ],
+            "kerfLoss": 21,
+            "trimLoss": 0,
+            "waste": 169,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-43",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-750",
+                "label": "750 mm member",
+                "length": 750
+              },
+              {
+                "sourceCutId": "part-750",
+                "label": "750 mm member",
+                "length": 750
+              },
+              {
+                "sourceCutId": "part-750",
+                "label": "750 mm member",
+                "length": 750
+              },
+              {
+                "sourceCutId": "part-750",
+                "label": "750 mm member",
+                "length": 750
+              },
+              {
+                "sourceCutId": "part-560",
+                "label": "560 mm member",
+                "length": 560
+              },
+              {
+                "sourceCutId": "part-560",
+                "label": "560 mm member",
+                "length": 560
+              },
+              {
+                "sourceCutId": "part-560",
+                "label": "560 mm member",
+                "length": 560
+              },
+              {
+                "sourceCutId": "part-560",
+                "label": "560 mm member",
+                "length": 560
+              },
+              {
+                "sourceCutId": "part-560",
+                "label": "560 mm member",
+                "length": 560
+              }
+            ],
+            "kerfLoss": 24,
+            "trimLoss": 0,
+            "waste": 176,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-44",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-560",
+                "label": "560 mm member",
+                "length": 560
+              },
+              {
+                "sourceCutId": "part-560",
+                "label": "560 mm member",
+                "length": 560
+              },
+              {
+                "sourceCutId": "part-560",
+                "label": "560 mm member",
+                "length": 560
+              },
+              {
+                "sourceCutId": "part-560",
+                "label": "560 mm member",
+                "length": 560
+              },
+              {
+                "sourceCutId": "part-560",
+                "label": "560 mm member",
+                "length": 560
+              },
+              {
+                "sourceCutId": "part-560",
+                "label": "560 mm member",
+                "length": 560
+              },
+              {
+                "sourceCutId": "part-560",
+                "label": "560 mm member",
+                "length": 560
+              },
+              {
+                "sourceCutId": "part-560",
+                "label": "560 mm member",
+                "length": 560
+              },
+              {
+                "sourceCutId": "part-560",
+                "label": "560 mm member",
+                "length": 560
+              },
+              {
+                "sourceCutId": "part-320",
+                "label": "320 mm member",
+                "length": 320
+              },
+              {
+                "sourceCutId": "part-320",
+                "label": "320 mm member",
+                "length": 320
+              }
+            ],
+            "kerfLoss": 30,
+            "trimLoss": 0,
+            "waste": 290,
+            "wasteClass": "scrap",
+            "stockCost": null
+          },
+          {
+            "stockInstanceId": "stock-6000-45",
+            "stockLabel": "Unlimited 6 m stock",
+            "stockLength": 6000,
+            "usableLength": 6000,
+            "cuts": [
+              {
+                "sourceCutId": "part-320",
+                "label": "320 mm member",
+                "length": 320
+              },
+              {
+                "sourceCutId": "part-320",
+                "label": "320 mm member",
+                "length": 320
+              },
+              {
+                "sourceCutId": "part-320",
+                "label": "320 mm member",
+                "length": 320
+              },
+              {
+                "sourceCutId": "part-320",
+                "label": "320 mm member",
+                "length": 320
+              },
+              {
+                "sourceCutId": "part-320",
+                "label": "320 mm member",
+                "length": 320
+              },
+              {
+                "sourceCutId": "part-320",
+                "label": "320 mm member",
+                "length": 320
+              },
+              {
+                "sourceCutId": "part-320",
+                "label": "320 mm member",
+                "length": 320
+              },
+              {
+                "sourceCutId": "part-320",
+                "label": "320 mm member",
+                "length": 320
+              },
+              {
+                "sourceCutId": "part-320",
+                "label": "320 mm member",
+                "length": 320
+              },
+              {
+                "sourceCutId": "part-320",
+                "label": "320 mm member",
+                "length": 320
+              },
+              {
+                "sourceCutId": "part-320",
+                "label": "320 mm member",
+                "length": 320
+              },
+              {
+                "sourceCutId": "part-320",
+                "label": "320 mm member",
+                "length": 320
+              }
+            ],
+            "kerfLoss": 33,
+            "trimLoss": 0,
+            "waste": 2127,
+            "wasteClass": "reusable",
+            "stockCost": null
+          }
+        ],
+        "unplacedCuts": [],
+        "warnings": [
+          "Unlimited 6 m stock quantity is unlimited for this run and was capped at 46."
+        ],
+        "scrapStrategy": "minimize_tiny_scrap",
+        "solverMode": "fast",
+        "solverStatus": "heuristic",
+        "searchTimeMs": 0,
+        "exploredStates": 0
+      }
+    }
+  ],
+  "generatedAt": "2026-07-22T07:11:58.936Z",
+  "source": {
+    "repository": "git@github.com:sandeepkurien/1dcutoptimizer.git",
+    "commit": "9f3b06fb90b8ff83742caed3bc796da109751896",
+    "dirty": false
+  },
+  "datasetSource": {
+    "checkout": "external-checkout",
+    "repository": "git@github.com:technodweep/cutnesting-benchmarks.git",
+    "ref": "v1.0.1",
+    "commit": "10af572d9e680a9079f59772d5f7693315aee7fa",
+    "dirty": false,
+    "productMirror": false
+  },
+  "environment": {
+    "executionTarget": "native-rust",
+    "operatingSystem": "win32 10.0.22000",
+    "architecture": "x64",
+    "cpu": "Intel(R) Core(TM) i5-9400F CPU @ 2.90GHz",
+    "logicalCores": 6,
+    "totalMemoryBytes": 34286440448,
+    "freeMemoryBytesAtReportTime": 26793562112,
+    "nodeVersion": "v26.4.0",
+    "rustcVersion": "rustc 1.96.1 (31fca3adb 2026-06-26)",
+    "cargoVersion": "cargo 1.96.1 (356927216 2026-06-26)"
+  },
+  "artifacts": {
+    "manifest": {
+      "path": "datasets/1d/v1/manifest.json",
+      "bytes": 4511,
+      "sha256": "10370f0d118b25a5845ab3272b3048d78ed431c85964319da538424d7c8e0787"
+    },
+    "cases": [
+      {
+        "path": "datasets/1d/v1/cases/1d-exact-fit.json",
+        "bytes": 1087,
+        "sha256": "67ea1f3f5aa0366ba04cbfa4d40a7ddb6e51112cfb49e3cbf4b705f2473473b4"
+      },
+      {
+        "path": "datasets/1d/v1/cases/1d-kerf-exact-fit.json",
+        "bytes": 1081,
+        "sha256": "0320ed1ae154dac21719844b3b528eae7c4317145bcfe527047917755f957ddb"
+      },
+      {
+        "path": "datasets/1d/v1/cases/1d-asymmetric-trim.json",
+        "bytes": 1135,
+        "sha256": "110a2ea93050ba4e4c3e2844a3a80360a1834c34fa6c85140caa5ce1d1c5a33d"
+      },
+      {
+        "path": "datasets/1d/v1/cases/1d-offcut-threshold.json",
+        "bytes": 1175,
+        "sha256": "2e831894024b572c937b6910d640d750d05da7d551cadaf4443caa412ed18dfd"
+      },
+      {
+        "path": "datasets/1d/v1/cases/1d-wood-furniture.json",
+        "bytes": 1356,
+        "sha256": "cb6c36568a75c8d10b06ec7d8731789e56023b11cc8d498cfca57703c13a9ad1"
+      },
+      {
+        "path": "datasets/1d/v1/cases/1d-steel-fabrication.json",
+        "bytes": 1771,
+        "sha256": "053f4fb4b195271d458c8cffb3340dee3b90cbf577a4ade64babf73a559fe06f"
+      },
+      {
+        "path": "datasets/1d/v1/cases/1d-cost-tradeoff.json",
+        "bytes": 1263,
+        "sha256": "c680e32b10dee44df1f84b3f57e8c7c75591e01ee2686ffc53ec9ce7e05e25dc"
+      },
+      {
+        "path": "datasets/1d/v1/cases/1d-mixed-finite-stock.json",
+        "bytes": 1536,
+        "sha256": "227d419d4d0bb2eeb7165f6aa69c25ac9c80ef0d6496fb8cfc2fb5cdd08a725e"
+      },
+      {
+        "path": "datasets/1d/v1/cases/1d-pipe-batch.json",
+        "bytes": 1296,
+        "sha256": "95f51b0bbfbcde9d53690fdf5055714a0b7ada002c76b799f907ef0e70c6b361"
+      },
+      {
+        "path": "datasets/1d/v1/cases/1d-aluminium-profile.json",
+        "bytes": 1264,
+        "sha256": "0af41137f18d762612180d83e5829e12b6c08c0cf8e48475ed14ce809af5ceb8"
+      },
+      {
+        "path": "datasets/1d/v1/cases/1d-oversized-cut.json",
+        "bytes": 1292,
+        "sha256": "379c6258142310a26b56e19a12090219a7842230c93043add22165d92543ed8a"
+      },
+      {
+        "path": "datasets/1d/v1/cases/1d-stock-exhausted.json",
+        "bytes": 1109,
+        "sha256": "575c34472b5be7655cec94cbf64e3cf10d4e1fbb48b3dd7379d1497d32f7c9d2"
+      },
+      {
+        "path": "datasets/1d/v1/cases/1d-high-piece-count.json",
+        "bytes": 2289,
+        "sha256": "4075b6de75729e73d7c885871b65ed82977f2cb410da0fda05a8a8ff3acfb12c"
+      }
+    ],
+    "schemas": [
+      {
+        "path": "schemas/manifest.schema.json",
+        "bytes": 2534,
+        "sha256": "d52a2c32095f4035f5d23002f14a2310548ee469f1a9175a8c893362f653fbc6"
+      },
+      {
+        "path": "schemas/1d-case.schema.json",
+        "bytes": 4017,
+        "sha256": "cb1136ac89f569865b72f8af974ec059abe7914013f0c32f1396d8b99e874a28"
+      },
+      {
+        "path": "schemas/1d-result.schema.json",
+        "bytes": 2192,
+        "sha256": "68bf7443fae19274bad90ab0ee55f571fb2387b2dbeb3cfa04bba408b1c4f3b5"
+      }
+    ]
+  }
+}

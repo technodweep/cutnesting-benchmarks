@@ -1,0 +1,14 @@
+case_id,category,solver_status,stock_pieces_used,placed_parts,unplaced_parts,stock_input_length,finished_part_length,kerf_loss_length,trim_loss_length,leftover_length,reusable_remnant_length,scrap_leftover_length,disposable_material_length,finished_part_yield_percent,recovery_adjusted_efficiency_percent,disposable_material_percent,p50_solve_time_ms,p95_solve_time_ms
+1d-exact-fit,exact,optimal,1,2,0,1000,1000,0,0,0,0,0,0,100,100,0,0.2018,0.2139
+1d-kerf-exact-fit,kerf-trim,optimal,1,2,0,1000,998,2,0,0,0,0,2,99.8,99.8,0.2,0.1634,0.167
+1d-asymmetric-trim,kerf-trim,optimal,1,2,0,2400,2000,3,25,372,372,0,28,83.333333,98.833333,1.166667,0.1616,0.1873
+1d-offcut-threshold,remnant-quality,heuristic,2,2,0,200,120,0,0,80,50,30,30,60,85,15,0.1853,0.1915
+1d-wood-furniture,wood,heuristic,6,22,0,14400,11580,48,60,2712,2090,622,730,80.416667,94.930556,5.069444,0.8473,0.9024
+1d-steel-fabrication,steel,optimal,3,40,0,36000,30020,111,0,5869,5312,557,668,83.388889,98.144444,1.855556,1.1993,1.2715
+1d-cost-tradeoff,mixed-stock,optimal,1,2,0,1200,1000,0,0,200,200,0,0,83.333333,100,0,0.211,0.2142
+1d-mixed-finite-stock,mixed-stock,heuristic,3,6,0,24000,18000,9,0,5991,5991,0,9,75,99.9625,0.0375,0.2999,0.3131
+1d-pipe-batch,pipe,heuristic,4,14,0,26000,21280,30,40,4650,4428,222,292,81.846154,98.876923,1.123077,0.5088,0.5504
+1d-aluminium-profile,aluminium,heuristic,5,24,0,32500,27300,76,50,5074,5074,0,126,84,99.612308,0.387692,0.6945,0.7482
+1d-oversized-cut,failure-boundary,heuristic,1,2,1,6000,4000,3,0,1997,1997,0,3,66.666667,99.95,0.05,0.1859,0.201
+1d-stock-exhausted,failure-boundary,heuristic,1,1,1,1000,600,0,0,400,400,0,0,60,100,0,0.1521,0.1555
+1d-high-piece-count,scale,heuristic,45,200,0,270000,261600,465,0,7935,2127,5808,6273,96.888889,97.676667,2.323333,10.858,11.064

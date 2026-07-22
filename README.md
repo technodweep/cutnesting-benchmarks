@@ -73,6 +73,12 @@ No reference-machine result is published yet. Development runs must remain
 clearly labeled as local diagnostics and must not be copied into marketing
 claims. See [results/README.md](results/README.md).
 
+The current immutable dataset release is
+[v1.0.1](https://github.com/technodweep/cutnesting-benchmarks/releases/tag/v1.0.1).
+Release `v1.0.0` is superseded because Windows checkout line-ending conversion
+prevented byte-for-byte template verification; benchmark case semantics did not
+change in `v1.0.1`.
+
 ## Licensing
 
 - Dataset cases, sample files, templates, and documentation: CC BY 4.0. See

@@ -16,6 +16,8 @@ an independently validated proof-bearing `optimal` status.
 - Browse the [1D benchmark dataset](datasets/1d/v1/manifest.json).
 - Read the [1D methodology](methodology/v1.md) before interpreting waste or
   efficiency figures.
+- Browse the [2D benchmark dataset](datasets/2d/v1/manifest.json) and read its
+  [area-utilization methodology](methodology/2d-v1.md).
 - Download [synthetic DXF and DSTV/NC1 samples](samples/README.md).
 - Use the [CutNesting-compatible CSV and XLSX templates](templates/README.md).
 - Check the exact [DSTV/NC1 subset](docs/dstv-nc1-supported-subset.md) represented
@@ -75,8 +77,18 @@ material accounting, independent validation outcomes, engine and dataset
 commits, and machine metadata. Development runs remain local diagnostics and
 must not be copied into marketing claims.
 
+The initial 2D suite contains five deterministic cases covering exact fit,
+steel plate, wood sheet, irregular remnant geometry, and finite-stock
+exhaustion. Its primary metric is geometric utilization. "Estimated unused
+area" is not disposable waste because kerf, lead-ins, pierces, and toolpaths are
+outside this benchmark's scope.
+
 The current immutable dataset release is
-[v1.0.1](https://github.com/technodweep/cutnesting-benchmarks/releases/tag/v1.0.1).
+[v1.1.0](https://github.com/technodweep/cutnesting-benchmarks/releases/tag/v1.1.0).
+This release adds the initial public 2D suite without changing the immutable 1D
+v1 inputs. Release
+[`v1.0.1`](https://github.com/technodweep/cutnesting-benchmarks/releases/tag/v1.0.1)
+remains the source for the published 1D result.
 Release `v1.0.0` is superseded because Windows checkout line-ending conversion
 prevented byte-for-byte template verification; benchmark case semantics did not
 change in `v1.0.1`.

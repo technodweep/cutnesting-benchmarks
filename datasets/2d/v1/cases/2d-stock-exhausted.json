@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "cutnesting.benchmark.case.2d.v1",
+  "id": "2d-stock-exhausted",
+  "title": "Finite sheet stock exhausted",
+  "description": "Three large panels compete for one finite sheet that can hold only one, requiring two explicit stock-exhausted results.",
+  "difficulty": "small",
+  "source": "synthetic",
+  "license": "CC-BY-4.0",
+  "provenance": "Created by Technodweep as a deterministic 2D feasibility and unplaced-part reporting boundary.",
+  "input": {
+    "schemaVersion": 1,
+    "jobId": "benchmark-2d-stock-exhausted",
+    "unit": "mm",
+    "deterministicSeed": 2026072205,
+    "runtimeHost": "localhost",
+    "lockedPlacements": [],
+    "parts": [
+      {
+        "id": "large-panel",
+        "name": "Large panel",
+        "quantity": 3,
+        "geometry": {
+          "outer": [
+            { "x": 0, "y": 0 },
+            { "x": 60, "y": 0 },
+            { "x": 60, "y": 60 },
+            { "x": 0, "y": 60 }
+          ],
+          "holes": []
+        },
+        "allowedRotations": [0, 90],
+        "materialGroup": "steel::s275::6",
+        "priority": 0
+      }
+    ],
+    "sheets": [
+      {
+        "id": "single-plate",
+        "name": "Single 100 x 100 plate",
+        "width": 100,
+        "height": 100,
+        "quantity": 1,
+        "materialGroup": "steel::s275::6",
+        "cost": 10,
+        "isRemnant": false,
+        "geometry": {
+          "outer": [
+            { "x": 0, "y": 0 },
+            { "x": 100, "y": 0 },
+            { "x": 100, "y": 100 },
+            { "x": 0, "y": 100 }
+          ],
+          "holes": []
+        }
+      }
+    ],
+    "options": {
+      "partGap": 2,
+      "edgeMargin": 0,
+      "quality": "balanced",
+      "objective": "fewest_sheets",
+      "timeLimitMs": 10000,
+      "preferRemnants": false
+    }
+  }
+}

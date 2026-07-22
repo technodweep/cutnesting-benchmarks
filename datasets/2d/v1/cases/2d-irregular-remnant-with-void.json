@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "cutnesting.benchmark.case.2d.v1",
+  "id": "2d-irregular-remnant-with-void",
+  "title": "Irregular remnant with a void",
+  "description": "Four square tiles must fit inside a concave L-shaped reusable remnant while avoiding an internal stock void and preserving edge margin.",
+  "difficulty": "medium",
+  "source": "synthetic",
+  "license": "CC-BY-4.0",
+  "provenance": "Created by Technodweep to validate true polygon area, concave stock, void avoidance and remnant use.",
+  "input": {
+    "schemaVersion": 1,
+    "jobId": "benchmark-2d-irregular-remnant",
+    "unit": "mm",
+    "deterministicSeed": 2026072204,
+    "runtimeHost": "localhost",
+    "lockedPlacements": [],
+    "parts": [
+      {
+        "id": "tile",
+        "name": "Tile",
+        "quantity": 4,
+        "geometry": {
+          "outer": [
+            { "x": 0, "y": 0 },
+            { "x": 20, "y": 0 },
+            { "x": 20, "y": 20 },
+            { "x": 0, "y": 20 }
+          ],
+          "holes": []
+        },
+        "allowedRotations": [0, 90],
+        "materialGroup": "steel::s275::6",
+        "priority": 0
+      }
+    ],
+    "sheets": [
+      {
+        "id": "l-remnant",
+        "name": "L remnant",
+        "width": 100,
+        "height": 100,
+        "quantity": 1,
+        "materialGroup": "steel::s275::6",
+        "cost": 0,
+        "isRemnant": true,
+        "geometry": {
+          "outer": [
+            { "x": 0, "y": 0 },
+            { "x": 100, "y": 0 },
+            { "x": 100, "y": 40 },
+            { "x": 40, "y": 40 },
+            { "x": 40, "y": 100 },
+            { "x": 0, "y": 100 }
+          ],
+          "holes": [
+            [
+              { "x": 10, "y": 10 },
+              { "x": 20, "y": 10 },
+              { "x": 20, "y": 20 },
+              { "x": 10, "y": 20 }
+            ]
+          ]
+        }
+      }
+    ],
+    "options": {
+      "partGap": 2,
+      "edgeMargin": 1,
+      "quality": "balanced",
+      "objective": "reusable_remnants",
+      "timeLimitMs": 10000,
+      "preferRemnants": true
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "name": "cutnesting-benchmarks",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "Public benchmark datasets and sample files for cutting and nesting workflows.",

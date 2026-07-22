@@ -4,6 +4,15 @@ All notable changes to public benchmark suites and sample assets are recorded
 here. Released dataset inputs are immutable; semantic input changes create a new
 suite version.
 
+## 1.1.0 - 2026-07-22
+
+- Added the initial five-case synthetic 2D nesting suite.
+- Added 2D manifest, case, and result schemas plus methodology v1.
+- Added validation for polygon area, deterministic seeds, part/sheet quantities,
+  and expected placement boundaries.
+- Defined geometric utilization and estimated unused area separately from
+  manufacturing waste.
+
 ## 1.0.1 - 2026-07-21
 
 - Enforced LF line endings for generated and checksummed text assets so clean

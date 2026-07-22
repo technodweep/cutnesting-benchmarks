@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "cutnesting.benchmark.case.2d.v1",
+  "id": "2d-wood-panel-grid",
+  "title": "Wood sheet panel grid",
+  "description": "Twelve cabinet-sized panels are nested on one 2440 by 1220 millimetre sheet with a 5 millimetre tool gap and edge margin.",
+  "difficulty": "medium",
+  "source": "synthetic",
+  "license": "CC-BY-4.0",
+  "provenance": "Created by Technodweep as a realistic-scale synthetic sheet-goods utilization case.",
+  "input": {
+    "schemaVersion": 1,
+    "jobId": "benchmark-2d-wood-panel-grid",
+    "unit": "mm",
+    "deterministicSeed": 2026072203,
+    "runtimeHost": "localhost",
+    "lockedPlacements": [],
+    "parts": [
+      {
+        "id": "wood-panel-600x400",
+        "name": "Cabinet panel 600 x 400",
+        "quantity": 12,
+        "geometry": {
+          "outer": [
+            { "x": 0, "y": 0 },
+            { "x": 600, "y": 0 },
+            { "x": 600, "y": 400 },
+            { "x": 0, "y": 400 }
+          ],
+          "holes": []
+        },
+        "allowedRotations": [0, 90],
+        "materialGroup": "plywood::birch::18",
+        "priority": 0
+      }
+    ],
+    "sheets": [
+      {
+        "id": "wood-sheet-2440x1220",
+        "name": "Birch plywood 2440 x 1220 x 18",
+        "width": 2440,
+        "height": 1220,
+        "quantity": 1,
+        "materialGroup": "plywood::birch::18",
+        "cost": 95,
+        "isRemnant": false,
+        "geometry": {
+          "outer": [
+            { "x": 0, "y": 0 },
+            { "x": 2440, "y": 0 },
+            { "x": 2440, "y": 1220 },
+            { "x": 0, "y": 1220 }
+          ],
+          "holes": []
+        }
+      }
+    ],
+    "options": {
+      "partGap": 5,
+      "edgeMargin": 5,
+      "quality": "balanced",
+      "objective": "fewest_sheets",
+      "timeLimitMs": 10000,
+      "preferRemnants": false
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "cutnesting.benchmark.manifest.2d.v1",
+  "suiteVersion": "1.0.0",
+  "methodologyVersion": "1.0.0",
+  "dimension": "2d",
+  "description": "Synthetic two-dimensional nesting cases covering exact area accounting, realistic sheet and plate grids, irregular remnant geometry and finite-stock failure boundaries.",
+  "cases": [
+    {
+      "id": "2d-exact-square-grid",
+      "file": "cases/2d-exact-square-grid.json",
+      "category": "exact",
+      "tags": ["exact-fit", "area-accounting", "deterministic"],
+      "expected": {
+        "minimumPlacedParts": 4,
+        "maximumUnplacedParts": 0,
+        "allowedSolverStatuses": ["completed"]
+      }
+    },
+    {
+      "id": "2d-steel-plate-grid",
+      "file": "cases/2d-steel-plate-grid.json",
+      "category": "steel",
+      "tags": ["steel-plate", "part-gap", "edge-margin", "realistic-scale"],
+      "expected": {
+        "minimumPlacedParts": 12,
+        "maximumUnplacedParts": 0,
+        "allowedSolverStatuses": ["completed"]
+      }
+    },
+    {
+      "id": "2d-wood-panel-grid",
+      "file": "cases/2d-wood-panel-grid.json",
+      "category": "wood",
+      "tags": ["sheet-goods", "part-gap", "edge-margin", "realistic-scale"],
+      "expected": {
+        "minimumPlacedParts": 12,
+        "maximumUnplacedParts": 0,
+        "allowedSolverStatuses": ["completed"]
+      }
+    },
+    {
+      "id": "2d-irregular-remnant-with-void",
+      "file": "cases/2d-irregular-remnant-with-void.json",
+      "category": "irregular-remnant",
+      "tags": ["concave-stock", "stock-void", "reusable-remnant"],
+      "expected": {
+        "minimumPlacedParts": 4,
+        "maximumUnplacedParts": 0,
+        "allowedSolverStatuses": ["completed"]
+      }
+    },
+    {
+      "id": "2d-stock-exhausted",
+      "file": "cases/2d-stock-exhausted.json",
+      "category": "failure-boundary",
+      "tags": ["finite-stock", "unplaced-parts", "feasibility"],
+      "expected": {
+        "minimumPlacedParts": 1,
+        "maximumUnplacedParts": 2,
+        "allowedSolverStatuses": ["completed"]
+      }
+    }
+  ]
+}

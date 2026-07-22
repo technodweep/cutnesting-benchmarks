@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "cutnesting.benchmark.case.2d.v1",
+  "id": "2d-exact-square-grid",
+  "title": "Exact square grid",
+  "description": "Four equal square parts exactly cover one square sheet with zero gap and edge margin, providing a minimal area-accounting fixture.",
+  "difficulty": "small",
+  "source": "synthetic",
+  "license": "CC-BY-4.0",
+  "provenance": "Created by Technodweep as a deterministic exact-area and complete-placement fixture.",
+  "input": {
+    "schemaVersion": 1,
+    "jobId": "benchmark-2d-exact-square-grid",
+    "unit": "mm",
+    "deterministicSeed": 2026072201,
+    "runtimeHost": "localhost",
+    "lockedPlacements": [],
+    "parts": [
+      {
+        "id": "square-panel",
+        "name": "Square panel",
+        "quantity": 4,
+        "geometry": {
+          "outer": [
+            { "x": 0, "y": 0 },
+            { "x": 500, "y": 0 },
+            { "x": 500, "y": 500 },
+            { "x": 0, "y": 500 }
+          ],
+          "holes": []
+        },
+        "allowedRotations": [0, 90],
+        "materialGroup": "synthetic::exact::1",
+        "priority": 0
+      }
+    ],
+    "sheets": [
+      {
+        "id": "square-sheet",
+        "name": "1000 x 1000 sheet",
+        "width": 1000,
+        "height": 1000,
+        "quantity": 1,
+        "materialGroup": "synthetic::exact::1",
+        "cost": null,
+        "isRemnant": false,
+        "geometry": {
+          "outer": [
+            { "x": 0, "y": 0 },
+            { "x": 1000, "y": 0 },
+            { "x": 1000, "y": 1000 },
+            { "x": 0, "y": 1000 }
+          ],
+          "holes": []
+        }
+      }
+    ],
+    "options": {
+      "partGap": 0,
+      "edgeMargin": 0,
+      "quality": "balanced",
+      "objective": "fewest_sheets",
+      "timeLimitMs": 10000,
+      "preferRemnants": false
+    }
+  }
+}
